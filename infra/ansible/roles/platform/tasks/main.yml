@@ -191,6 +191,10 @@
         enabled: true
         labels:
           release: kube-prometheus
+      trivy:
+        # Faux positif : la cle d'exemple que Debian genere (paquet ssl-cert), presente dans les
+        # images PostgreSQL de CloudNativePG et jamais utilisee. Seul ce fichier est ignore.
+        skipFiles: /etc/ssl/private/ssl-cert-snakeoil.key
 
 # PostgreSQL de Gitea : image officielle (le sous-chart Bitnami est desactive, son image n'est
 # plus mise a jour). Le mot de passe est genere une fois, hors du depot.
