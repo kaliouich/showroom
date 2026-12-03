@@ -195,6 +195,18 @@
         # Faux positif : la cle d'exemple que Debian genere (paquet ssl-cert), presente dans les
         # images PostgreSQL de CloudNativePG et jamais utilisee. Seul ce fichier est ignore.
         skipFiles: /etc/ssl/private/ssl-cert-snakeoil.key
+        configFile:
+          # Les conteneurs d'un meme scan tournent en parallele et partagent /tmp : le cache
+          # sur disque n'accepte qu'un processus a la fois (« cache or database lock »).
+          cache:
+            backend: memory
+          # Le noeud est en ARM64 ; Trivy cherchait par defaut la variante amd64 des images.
+          image:
+            platform: linux/arm64
+      trivyOperator:
+        # Images construites sur le noeud, absentes de tout registre : l'operateur ne peut pas
+        # les telecharger. Elles ne sont donc pas analysees par ce biais.
+        excludeImages: "broker-chaos:*,event-feed:*,gitea-runner-ci:*,showcase-website:*,viral-worker:*"
 
 # PostgreSQL de Gitea : image officielle (le sous-chart Bitnami est desactive, son image n'est
 # plus mise a jour). Le mot de passe est genere une fois, hors du depot.
