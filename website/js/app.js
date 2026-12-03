@@ -20,6 +20,19 @@ const i18n = {
     hero_title_1: "Hi, I'm", hero_desc: 'This entire infrastructure — Kubernetes cluster, GitOps pipeline, monitoring stack, and demo app — is running live on a single ARM server provisioned for free on Oracle Cloud.',
     hero_cta_explore: '🚀 Explore Live Infrastructure', hero_cta_demo: '🐣 See Demo App',
     hero_cta_hire: '💼 Work With Me',
+    nav2_live: 'Live', nav2_demo: 'Demo', nav2_ops: 'Operators', nav2_about: 'About', nav2_more: 'More',
+    nav2_arch: 'Architecture', nav2_heal: 'Self-healing', nav2_slo: 'Reliability', nav2_events: 'Events',
+    nav2_iac: 'Infrastructure as code', nav2_tools: 'Tools', nav2_issues: 'Issues resolved', nav2_status: 'Status page',
+    nav2_admin: 'Admin', nav2_contact: 'Work with me',
+    hero2_avail: 'Available for freelance missions',
+    hero2_title: 'One server.<br>Everything you see runs on it.',
+    hero2_lead: 'Kubernetes, GitOps, Kafka and PostgreSQL, for real, on a free Oracle Cloud ARM server. The figures in the panel are read from the cluster, not typed by hand.',
+    hero2_name: 'Khalil Aliouich, DevOps and cloud engineer',
+    hero2_cta_live: 'See the cluster live', hero2_cta_contact: 'Work with me', hero2_cta_demo: 'Try the demo',
+    live2_title: 'Live from the cluster', live2_updated: 'read at',
+    live2_pods: 'Pods ready', live2_pg: 'PostgreSQL instances', live2_kafka: 'Kafka brokers', live2_lag: 'Consumer lag',
+    live2_msgs: 'messages', live2_events: 'Events kept', live2_p95: 'Event latency, p95', live2_of: 'of',
+    live2_foot: '1 ARM server · 4 cores · 24 GB · Oracle Cloud, free tier',
     arch_badge: 'System Design', arch_title: 'Architecture Overview',
     arch_subtitle: 'A complete DevOps ecosystem running on a single ARM instance',
     arch_infra: 'Infrastructure', arch_platform: 'Platform',
@@ -343,6 +356,19 @@ const i18n = {
     hero_title_1: "Je suis", hero_desc: "Toute cette infrastructure — cluster Kubernetes, pipeline GitOps, stack de monitoring et application de démo — tourne en temps réel sur un seul serveur ARM provisionné gratuitement sur Oracle Cloud.",
     hero_cta_explore: "🚀 Explorer l'Infrastructure", hero_cta_demo: '🐣 Voir la Démo',
     hero_cta_hire: '💼 Travaillons Ensemble',
+    nav2_live: 'En direct', nav2_demo: 'Démo', nav2_ops: 'Opérateurs', nav2_about: 'À propos', nav2_more: 'Plus',
+    nav2_arch: 'Architecture', nav2_heal: 'Auto-réparation', nav2_slo: 'Fiabilité', nav2_events: 'Événements',
+    nav2_iac: 'Infrastructure as code', nav2_tools: 'Outils', nav2_issues: 'Problèmes résolus', nav2_status: 'Page de statut',
+    nav2_admin: 'Admin', nav2_contact: 'Travaillons ensemble',
+    hero2_avail: 'Disponible en freelance',
+    hero2_title: 'Un seul serveur.<br>Tout ce que vous voyez tourne dessus.',
+    hero2_lead: "Kubernetes, GitOps, Kafka et PostgreSQL, pour de vrai, sur un serveur ARM gratuit d'Oracle Cloud. Les chiffres du panneau sont lus sur le cluster, pas écrits à la main.",
+    hero2_name: 'Khalil Aliouich, ingénieur DevOps et cloud',
+    hero2_cta_live: 'Voir le cluster en direct', hero2_cta_contact: 'Travaillons ensemble', hero2_cta_demo: 'Essayer la démo',
+    live2_title: 'En direct du cluster', live2_updated: 'relevé à',
+    live2_pods: 'Pods prêts', live2_pg: 'Instances PostgreSQL', live2_kafka: 'Brokers Kafka', live2_lag: 'Retard du consommateur',
+    live2_msgs: 'messages', live2_events: 'Événements conservés', live2_p95: 'Latence des événements, p95', live2_of: 'sur',
+    live2_foot: '1 serveur ARM · 4 cœurs · 24 Go · Oracle Cloud, offre gratuite',
     arch_badge: 'Conception', arch_title: "Vue d'ensemble de l'Architecture",
     arch_subtitle: "Un écosystème DevOps complet sur une seule instance ARM",
     arch_infra: 'Infrastructure', arch_platform: 'Plateforme',
@@ -1054,8 +1080,8 @@ if (adminBtn && adminModal && adminForm) {
       isAdmin = true;
       adminModal.classList.remove('active');
       adminBtn.textContent = '🔓 Admin (ON)';
-      adminBtn.style.color = '#7dff9a';
-      adminBtn.style.borderColor = '#7dff9a';
+      adminBtn.style.color = '#0B7A45';
+      adminBtn.style.borderColor = '#0B7A45';
     } else {
       secretInput.style.borderColor = '#ff6b5e';
       setTimeout(() => { secretInput.style.borderColor = ''; }, 1500);
@@ -1437,6 +1463,191 @@ function initHamburgerMenu() {
   });
 }
 initHamburgerMenu();
+
+// ---- Menu « Plus » et état du burger (accueil) ----
+function initMoreMenu() {
+  const btn = document.getElementById('moreBtn');
+  const panel = document.getElementById('morePanel');
+  const burger = document.getElementById('hamburgerBtn');
+  const nav = document.getElementById('nav');
+  if (burger && nav) {
+    burger.addEventListener('click', () => burger.setAttribute('aria-expanded', String(nav.classList.contains('mobile-open'))));
+  }
+  if (!btn || !panel) return;
+  const close = () => { panel.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  panel.querySelectorAll('a, button').forEach(el => el.addEventListener('click', close));
+  document.addEventListener('click', (e) => { if (!panel.contains(e.target)) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); btn.focus(); } });
+}
+initMoreMenu();
+
+// ---- Panneau « en direct » du premier ecran ----
+// Chaque valeur vient du cluster (/api/infra, /api/kafka/stats). Donnee absente :
+// on affiche un tiret et un voyant gris, jamais un chiffre invente.
+function initLivePanel() {
+  const panel = document.getElementById('livePanel');
+  if (!panel) return;
+  const $ = (id) => document.getElementById(id);
+  const setVal = (id, text) => {
+    const el = $(id);
+    if (!el || el.textContent === text) return;
+    const first = el.textContent === '—';
+    el.textContent = text;
+    if (!first) { el.classList.remove('is-changed'); void el.offsetWidth; el.classList.add('is-changed'); }
+  };
+  const led = (id, state) => { const el = $(id); if (el) el.dataset.state = state; };
+  const podReady = (p) => { const [a, b] = String(p.ready || '0/0').split('/'); return p.status === 'Running' && a === b; };
+
+  async function refresh() {
+    let infra = null, kafka = null;
+    try { const r = await fetch('/api/infra'); if (r.ok) infra = await r.json(); } catch (e) { /* tirets */ }
+    try { const r = await fetch('/api/kafka/stats'); if (r.ok) kafka = await r.json(); } catch (e) { /* tirets */ }
+    const states = [];
+
+    if (infra && Array.isArray(infra.pods) && !infra.error) {
+      // Les analyses de securite (trivy-system/scan-*) sont des pods de courte duree, parfois en erreur : hors comptage.
+      const live = infra.pods.filter(p => p.status !== 'Succeeded' && p.status !== 'Completed' && !(p.ns === 'trivy-system' && /^scan-/.test(p.name)));
+      const ready = live.filter(podReady).length;
+      setVal('lvPods', String(ready)); setVal('lvPodsTotal', String(live.length));
+      const s = ready === live.length ? 'ok' : 'warn'; led('ledPods', s); states.push(s);
+      const pg = live.filter(p => /-db-\d+$/.test(p.name) && (p.ns === 'tamagotchi' || p.ns === 'default'));
+      const pgReady = pg.filter(podReady).length;
+      setVal('lvPg', String(pgReady)); setVal('lvPgTotal', String(pg.length));
+      const sp = pg.length && pgReady === pg.length ? 'ok' : 'warn'; led('ledPg', sp); states.push(sp);
+    } else { led('ledPods', 'off'); led('ledPg', 'off'); states.push('warn'); }
+
+    const num = (v) => (v === null || v === undefined || Number.isNaN(v)) ? null : v;
+    if (kafka && num(kafka.brokers) !== null) {
+      setVal('lvKafka', String(Math.round(kafka.brokers)));
+      const sk = kafka.brokers >= 3 && !kafka.underReplicated ? 'ok' : 'warn'; led('ledKafka', sk); states.push(sk);
+      if (num(kafka.consumerLag) !== null) {
+        setVal('lvLag', String(Math.round(kafka.consumerLag)));
+        const sl = kafka.consumerLag < 100 ? 'ok' : 'warn'; led('ledLag', sl); states.push(sl);
+      }
+      if (num(kafka.eventsStored) !== null) setVal('lvEvents', Math.round(kafka.eventsStored).toLocaleString(currentLang === 'fr' ? 'fr-FR' : 'en-GB'));
+      if (num(kafka.p95Seconds) !== null) setVal('lvP95', kafka.p95Seconds < 1 ? `${Math.round(kafka.p95Seconds * 1000)} ms` : `${kafka.p95Seconds.toFixed(1)} s`);
+    } else { led('ledKafka', 'off'); led('ledLag', 'off'); states.push('warn'); }
+
+    panel.dataset.state = states.every(s => s === 'ok') ? 'ok' : 'warn';
+    const tm = $('liveTime');
+    if (tm) tm.textContent = `${t('live2_updated')} ${new Date().toLocaleTimeString(currentLang === 'fr' ? 'fr-FR' : 'en-GB')}`;
+  }
+  refresh();
+  setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, 30000);
+}
+initLivePanel();
+
+// ---- Accueil : theme Matrix (le seul) ----
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// ---- Matrix : titre qui se decode (environ 1 s, a chaque passage en Matrix) ----
+// Duree mesuree avec l'horloge, pas avec un nombre d'images : meme sur une machine chargee le
+// titre est lisible apres 1 s. Un second appel pendant l'animation la remet d'abord a l'etat
+// d'origine (sinon on figerait du texte brouille).
+const mxDec = { timer: 0, parts: null };
+function matrixDecode(el) {
+  if (!el || REDUCED_MOTION.matches || document.hidden) return;
+  if (mxDec.timer) {
+    clearTimeout(mxDec.timer);
+    mxDec.parts.forEach(([node, original]) => { node.textContent = original; });
+    mxDec.timer = 0;
+  }
+  const parts = [];
+  el.childNodes.forEach(n => { if (n.nodeType === 3 && n.textContent.trim()) parts.push([n, n.textContent]); });
+  const total = parts.reduce((a, [, s]) => a + s.length, 0);
+  if (!total) return;
+  mxDec.parts = parts;
+  el.setAttribute('aria-label', el.textContent);   // les lecteurs d'ecran lisent le vrai titre
+  const glyphs = 'abcdef0123456789<>/=+*#%&$';
+  const DURATION = 1000;
+  const start = performance.now();
+  const tick = () => {
+    const progress = Math.min(1, (performance.now() - start) / DURATION);
+    const shown = Math.floor(total * progress);
+    let seen = 0;
+    parts.forEach(([node, original]) => {
+      node.textContent = progress >= 1 ? original : Array.from(original).map(ch => {
+        const i = seen++;
+        if (/\s/.test(ch) || i < shown) return ch;
+        return glyphs[Math.floor(Math.random() * glyphs.length)];
+      }).join('');
+    });
+    if (progress < 1) mxDec.timer = setTimeout(tick, 38);
+    else { mxDec.timer = 0; el.removeAttribute('aria-label'); }
+  };
+  tick();
+}
+
+// ---- Matrix : pluie de caracteres sur toute la page ----
+// Un <canvas> fixe derriere le contenu, aussi grand que la fenetre : la pluie reste visible en
+// bas de page comme en haut. Dessinee dans le navigateur (aucune charge cote serveur), limitee a
+// ~20 images/s, en pause quand l'onglet est cache, figee si l'utilisateur reduit les animations.
+const MX_CHARS = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ0123456789ABCDEFZ:=*+-<>|';
+const mx = { canvas: null, ctx: null, w: 0, h: 0, fs: 16, drops: [], raf: 0, last: 0, running: false };
+
+function mxDraw(trail) {
+  const { ctx, fs } = mx;
+  ctx.fillStyle = `rgba(4, 8, 5, ${trail})`;
+  ctx.fillRect(0, 0, mx.w, mx.h);
+  ctx.font = `${fs}px "JetBrains Mono", monospace`;
+  for (let i = 0; i < mx.drops.length; i++) {
+    const y = mx.drops[i];
+    if (y >= 0) {
+      ctx.fillStyle = Math.random() < 0.06 ? '#d7ffe3' : '#2dff6e';
+      ctx.fillText(MX_CHARS[Math.floor(Math.random() * MX_CHARS.length)], i * fs, y * fs);
+    }
+    mx.drops[i] = (y * fs > mx.h && Math.random() > 0.972) ? -Math.random() * 12 : y + 1;
+  }
+}
+
+function mxResize() {
+  if (!mx.canvas) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  mx.fs = window.innerWidth < 700 ? 15 : 16;
+  mx.w = window.innerWidth; mx.h = window.innerHeight;
+  mx.canvas.width = Math.round(mx.w * dpr); mx.canvas.height = Math.round(mx.h * dpr);
+  mx.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  mx.ctx.fillStyle = '#040805'; mx.ctx.fillRect(0, 0, mx.w, mx.h);
+  const rows = Math.ceil(mx.h / mx.fs);
+  mx.drops = Array.from({ length: Math.ceil(mx.w / mx.fs) }, () => Math.floor(Math.random() * rows) - 6);
+  for (let i = 0; i < 90; i++) mxDraw(0.07);   // l'ecran est deja plein de pluie a l'ouverture
+}
+
+function mxStep(ts) {
+  if (!mx.running) return;
+  mx.raf = requestAnimationFrame(mxStep);
+  if (ts - mx.last < 50) return;          // ~20 images par seconde
+  mx.last = ts;
+  mxDraw(0.09);
+}
+
+function mxSync() {
+  if (!mx.canvas) return;
+  const want = !document.hidden && !REDUCED_MOTION.matches;
+  if (want && !mx.running) { mx.running = true; mx.raf = requestAnimationFrame(mxStep); }
+  if (!want && mx.running) { mx.running = false; cancelAnimationFrame(mx.raf); }
+}
+
+function initMatrix() {
+  if (!document.body.classList.contains('home')) return;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'matrix-rain';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.prepend(canvas);
+  mx.canvas = canvas; mx.ctx = canvas.getContext('2d');
+  mxResize();
+  let t = 0;
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(mxResize, 150); });
+  document.addEventListener('visibilitychange', mxSync);
+  mxSync();
+  matrixDecode(document.querySelector('.hero__title'));
+}
+initMatrix();
 
 // ---- Event streaming (Kafka) ----
 // Les noms de creatures viennent des visiteurs : tout passe par textContent,

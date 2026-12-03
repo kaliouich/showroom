@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="matrix">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,91 +7,82 @@
   <meta name="description" content="Freelance DevOps &amp; Platform Engineer, available for your projects. Explore a live Kubernetes cluster, ArgoCD GitOps pipeline, Prometheus monitoring, and a Tamagotchi demo — all running on Oracle Cloud Always Free.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=24">
+  <meta name="theme-color" content="#040805">
+  <link rel="stylesheet" href="css/home.css?v=3">
+  <link rel="stylesheet" href="css/matrix.css?v=2">
 </head>
-<body>
+<body class="home">
 
   <!-- Particles Background -->
 
   <!-- Navigation -->
-  <nav class="nav" id="nav">
-    <div class="nav__header">
-      <div class="nav__logo">
-        <span class="nav__icon">⚡</span>
-        <span class="nav__brand">KA<span class="accent">DevOps</span></span>
-      </div>
-      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+  <nav class="sitenav" id="nav" aria-label="Main">
+    <div class="sitenav__bar">
+      <a class="sitenav__brand" href="#hero">Khalil Aliouich</a>
+      <button class="sitenav__burger" id="hamburgerBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
         <span></span><span></span><span></span>
       </button>
     </div>
-    <div class="nav__menu" id="navMenu">
-      <div class="nav__links">
-        <a href="#hero" class="nav__link active" data-i18n="nav_home">Home</a>
-        <a href="#architecture" class="nav__link" data-i18n="nav_architecture">Architecture</a>
-        <a href="#live" class="nav__link" data-i18n="nav_infra">Live Infra</a>
-        <a href="#demo" class="nav__link" data-i18n="nav_demo">Demo App</a>
-        <a href="#freelance" class="nav__link nav__link--hire" data-i18n="nav_freelance">💼 Hire Me</a>
-        <a href="#selfhealing" class="nav__link" data-i18n="nav_heal">♻️ Self-healing</a>
-        <a href="#events" class="nav__link" data-i18n="nav_events">📨 Events</a>
-        <a href="#operators" class="nav__link" data-i18n="nav_ops">🧩 Operators</a>
-        <a href="#iac" class="nav__link" data-i18n="nav_iac">IaC</a>
-        <a href="#tools" class="nav__link" data-i18n="nav_tools">Tools</a>
-        <a href="about.html" class="nav__link" data-i18n="nav_about">👤 About</a>
-        <a href="https://status.khalilaliouich.com/status/default" class="nav__link" target="_blank">🟢 Status</a>
-      </div>
-      <div class="nav__actions">
-        <div class="lang-switcher">
-          <button class="lang-btn active" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="fr">FR</button>
+    <div class="sitenav__menu" id="navMenu">
+      <div class="sitenav__links">
+        <a href="#live" class="nav__link" data-i18n="nav2_live">Live</a>
+        <a href="#demo" class="nav__link" data-i18n="nav2_demo">Demo</a>
+        <a href="#operators" class="nav__link" data-i18n="nav2_ops">Operators</a>
+        <a href="about.html" class="nav__link" data-i18n="nav2_about">About</a>
+        <div class="sitenav__more">
+          <button type="button" class="sitenav__morebtn" id="moreBtn" aria-expanded="false" aria-controls="morePanel" data-i18n="nav2_more">More</button>
+          <div class="sitenav__panel" id="morePanel">
+            <a href="#architecture" class="nav__link" data-i18n="nav2_arch">Architecture</a>
+            <a href="#selfhealing" class="nav__link" data-i18n="nav2_heal">Self-healing</a>
+            <a href="#slo" class="nav__link" data-i18n="nav2_slo">Reliability</a>
+            <a href="#events" class="nav__link" data-i18n="nav2_events">Events</a>
+            <a href="#iac" class="nav__link" data-i18n="nav2_iac">Infrastructure as code</a>
+            <a href="#tools" class="nav__link" data-i18n="nav2_tools">Tools</a>
+            <a href="issues.html" class="nav__link" data-i18n="nav2_issues">Issues resolved</a>
+            <a href="https://status.khalilaliouich.com/status/default" class="nav__link" target="_blank" rel="noopener" data-i18n="nav2_status">Status page</a>
+            <button type="button" class="sitenav__admin" id="adminBtn" data-i18n="nav2_admin">Admin</button>
+          </div>
         </div>
-        <button class="nav__cta" id="adminBtn" data-i18n="nav_admin">🔐 Admin</button>
+      </div>
+      <div class="sitenav__actions">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="fr" type="button">FR</button>
+        </div>
+        <a class="sitenav__cta" href="#freelance" data-i18n="nav2_contact">Work with me</a>
       </div>
     </div>
   </nav>
 
   <section class="hero" id="hero">
     <div class="hero__content">
-      <div class="hero__badges">
-        <div class="hero__badge">
-          <span class="pulse-dot"></span>
-          <span data-i18n="hero_badge">Live Infrastructure — Oracle Cloud Always Free</span>
-        </div>
-        <a href="#freelance" class="hero__badge hero__badge--hire">
-          <span class="pulse-dot pulse-dot--magenta"></span>
-          <span data-i18n="hero_badge_freelance">Freelance — available for your projects</span>
-        </a>
-      </div>
-      <h1 class="hero__title">
-        <span data-i18n="hero_title_1">Hi, I'm</span> <span class="gradient-text">Khalil Aliouich</span>
-      </h1>
-      <p class="hero__subtitle">
-        <span class="typewriter" id="typewriter"></span><span class="cursor">|</span>
-      </p>
-      <p class="hero__desc" data-i18n="hero_desc">
-        This entire infrastructure — Kubernetes cluster, GitOps pipeline, monitoring stack, and demo app — is running live on a single ARM server provisioned for free on Oracle Cloud.
-      </p>
+      <p class="hero__avail"><span class="hero__avail-dot" aria-hidden="true"></span><span data-i18n="hero2_avail">Available for freelance missions</span></p>
+      <h1 class="hero__title" data-i18n="hero2_title">One server.<br>Everything you see runs on it.</h1>
+      <p class="hero__lead" data-i18n="hero2_lead">Kubernetes, GitOps, Kafka and PostgreSQL, for real, on a free Oracle Cloud ARM server. The figures in the panel are read from the cluster, not typed by hand.</p>
+      <p class="hero__name" data-i18n="hero2_name">Khalil Aliouich, DevOps and cloud engineer</p>
       <div class="hero__actions">
-        <a href="#live" class="btn btn--primary" data-i18n="hero_cta_explore">🚀 Explore Live Infrastructure</a>
-        <a href="#freelance" class="btn btn--ghost" data-i18n="hero_cta_hire">💼 Work With Me</a>
-        <a href="#demo" class="btn btn--ghost" data-i18n="hero_cta_demo">🐣 See Demo App</a>
+        <a href="#live" class="btn btn--primary" data-i18n="hero2_cta_live">See the cluster live</a>
+        <a href="#freelance" class="btn btn--ghost" data-i18n="hero2_cta_contact">Work with me</a>
+        <a href="#demo" class="hero__link" data-i18n="hero2_cta_demo">Try the demo</a>
       </div>
     </div>
-    <div class="hero__terminal" translate="no">
-      <div class="terminal">
-        <div class="terminal__header">
-          <div class="terminal__dots">
-            <span class="dot dot--red"></span>
-            <span class="dot dot--yellow"></span>
-            <span class="dot dot--green"></span>
-          </div>
-          <span class="terminal__title">kubectl — k3s-argocd-server</span>
-        </div>
-        <div class="terminal__body" id="terminalBody">
-          <div class="terminal__line"><span class="terminal__prompt">$</span> <span class="terminal__cmd" id="termCmd"></span></div>
-        </div>
-      </div>
-    </div>
+    <aside class="live" id="livePanel" aria-labelledby="liveTitle" translate="no">
+      <header class="live__head">
+        <h2 class="live__title" id="liveTitle"><span class="live__dot" id="liveDot" aria-hidden="true"></span><span data-i18n="live2_title">Live from the cluster</span></h2>
+        <span class="live__time" id="liveTime">—</span>
+      </header>
+      <dl class="live__rows">
+        <div class="live__row"><dt><i class="live__led" id="ledPods" data-state="off"></i><span data-i18n="live2_pods">Pods ready</span></dt><dd><b id="lvPods">—</b><span class="live__of"><span data-i18n="live2_of">of</span> <span id="lvPodsTotal">—</span></span></dd></div>
+        <div class="live__row"><dt><i class="live__led" id="ledPg" data-state="off"></i><span data-i18n="live2_pg">PostgreSQL instances</span></dt><dd><b id="lvPg">—</b><span class="live__of"><span data-i18n="live2_of">of</span> <span id="lvPgTotal">—</span></span></dd></div>
+        <div class="live__row"><dt><i class="live__led" id="ledKafka" data-state="off"></i><span data-i18n="live2_kafka">Kafka brokers</span></dt><dd><b id="lvKafka">—</b><span class="live__of"><span data-i18n="live2_of">of</span> 3</span></dd></div>
+        <div class="live__row"><dt><i class="live__led" id="ledLag" data-state="off"></i><span data-i18n="live2_lag">Consumer lag</span></dt><dd><b id="lvLag">—</b><span class="live__of" data-i18n="live2_msgs">messages</span></dd></div>
+        <div class="live__row"><dt><i class="live__led" data-state="off" hidden></i><span data-i18n="live2_events">Events kept</span></dt><dd><b id="lvEvents">—</b></dd></div>
+        <div class="live__row"><dt><i class="live__led" data-state="off" hidden></i><span data-i18n="live2_p95">Event latency, p95</span></dt><dd><b id="lvP95">—</b></dd></div>
+      </dl>
+      <p class="live__foot" data-i18n="live2_foot">1 ARM server · 4 cores · 24 GB · Oracle Cloud, free tier</p>
+    </aside>
   </section>
 
   <section class="section" id="architecture">
@@ -423,8 +414,8 @@
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 2rem; max-width: 1200px; margin: 2.5rem auto 0; padding: 0 1rem;">
-      <div style="background: rgba(255,255,255,0.05); padding: 0.5rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
-        <h3 style="margin: 0.5rem 0 1rem 1rem; color: #fff; font-size: 1.1rem; font-weight: 500;" data-i18n="slo_dashboard_label">Live SLO Dashboard</h3>
+      <div class="embed-panel">
+        <h3 class="embed-panel__title" data-i18n="slo_dashboard_label">Live SLO Dashboard</h3>
         <iframe src="https://grafana.khalilaliouich.com/d/tamagotchi-slo?orgId=1&kiosk&theme=dark&transparent=true" width="100%" height="640" frameborder="0" style="border-radius: 8px;"></iframe>
       </div>
     </div>
@@ -883,14 +874,13 @@ kafkauser.kafka.strimzi.io/tamagotchi-producer  scram-sha-512   simple         T
   <footer class="footer">
     <div class="footer__content">
       <div class="footer__brand">
-        <span>⚡</span>
-        <span>KA<span class="accent">DevOps</span></span>
+        <span>Khalil Aliouich</span>
       </div>
       <p class="footer__text" data-i18n="footer_text">Built with K3s, ArgoCD, Prometheus, Grafana, Loki & Gitea — hosted on Oracle Cloud Always Free (ARM Ampere A1).</p>
       <div class="footer__links">
-        <a href="#freelance" class="footer__link" data-i18n="nav_freelance">💼 Hire Me</a>
+        <a href="#freelance" class="footer__link" data-i18n="nav2_contact">Work with me</a>
         <a href="issues.html" class="footer__link" data-i18n="issues_title">Technical Issues Resolved</a>
-        <a href="about.html" class="footer__link" data-i18n="nav_about">About Me</a>
+        <a href="about.html" class="footer__link" data-i18n="nav2_about">About</a>
         <a href="https://www.linkedin.com/in/khalil-aliouich-90b53798/" target="_blank" class="footer__link">LinkedIn</a>
         <a href="https://github.com/kaliouich" target="_blank" class="footer__link">GitHub</a>
         <a href="mailto:khalil.aliouich@gmail.com" class="footer__link">Contact</a>
