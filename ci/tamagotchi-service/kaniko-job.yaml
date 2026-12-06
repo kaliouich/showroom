@@ -48,7 +48,7 @@ spec:
             - { name: ws, mountPath: /ws }
       containers:
         - name: kaniko
-          image: gcr.io/kaniko-project/executor:v1.24.0
+          image: ghcr.io/osscontainertools/kaniko:v1.24.1
           args:
             - --context=/ws/src/${CONTEXT_DIR}
             - --destination=gitea-http.gitea.svc.cluster.local:3000/khalil/${IMAGE}:${SHA}
