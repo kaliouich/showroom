@@ -157,3 +157,22 @@ html[data-theme="matrix"] body.home .btn,
 html[data-theme="matrix"] body.home .sitenav__cta,
 html[data-theme="matrix"] body.home .lang-btn.active,
 html[data-theme="matrix"] body.home .hero__avail { text-shadow: none; }
+
+/* Gros chiffres : leur remplissage est un degrade decoupe dans le texte (transparent).
+   Le halo sombre global se verrait a travers et les rendrait noirs : on le retire,
+   et la lueur passe par un filtre qui suit la forme des chiffres. */
+html[data-theme="matrix"] body.home .infra-card__big-number,
+html[data-theme="matrix"] body.home .demo-stat__value {
+  text-shadow: none;
+  filter: drop-shadow(0 0 8px rgba(45, 255, 110, 0.35));
+}
+html[data-theme="matrix"] body.home .demo-stat--danger .demo-stat__value,
+html[data-theme="matrix"] body.home .demo-stat--warn .demo-stat__value {
+  filter: drop-shadow(0 0 8px rgba(230, 196, 106, 0.35));
+}
+
+/* Les cases de chiffres sont presque opaques : la pluie ne passe plus derriere */
+html[data-theme="matrix"] body.home .infra-card,
+html[data-theme="matrix"] body.home .demo-stat {
+  background: rgba(4, 10, 6, 0.86);
+}
