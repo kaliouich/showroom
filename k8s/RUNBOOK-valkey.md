@@ -1,7 +1,7 @@
 # Valkey (sessions Gitea) — incident du 2026-08-08 et correctif
 
 > **Obsolete depuis le 2026-10-26.** Gitea n'utilise plus Valkey (cache en memoire, sessions dans
-> PostgreSQL, file d'attente sur disque) : voir `k8s/gitea/values.yaml`. Les manifestes de
+> PostgreSQL, file d'attente sur disque) : Gitea a ensuite ete retire (2026-12-06). Les manifestes de
 > reparation cites ci-dessous ont ete supprimes ; ce document garde l'historique de l'incident.
 
 ## Ce qui s'est passé

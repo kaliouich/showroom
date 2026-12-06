@@ -1,7 +1,7 @@
 # Reprise apres sinistre — reconstruire le showroom depuis zero
 
 Ce document part du pire cas : **la VM Oracle n'existe plus**. Avec elle
-disparaissent le cluster, Gitea, et donc les depots. Tout ce qui suit doit donc
+disparaissent le cluster et ses volumes (les depots, eux, sont sur GitHub). Tout ce qui suit doit donc
 etre executable depuis une machine exterieure, avec pour seules dependances
 GitHub, OCI et Porkbun.
 
@@ -87,7 +87,7 @@ sudo ansible-playbook -i localhost, -c local site.yml
 
 Le playbook pose, dans l'ordre : les paquets et le pare-feu du noeud, K3s,
 les CRD Gateway API, cert-manager, Envoy Gateway, la Gateway et le
-ClusterIssuer, Linkerd, ArgoCD, kube-prometheus, Loki, Trivy, Gitea,
+ClusterIssuer, Linkerd, ArgoCD, kube-prometheus, Loki, Trivy,
 les LimitRange, les applications, puis les routes HTTP en dernier — elles
 referencent des Services qui doivent deja exister.
 
@@ -122,7 +122,7 @@ sudo /opt/showroom/infra/bootstrap/restore-from-backup.sh
 
 Prend la sauvegarde la plus recente du bucket et restaure : les volumes
 `local-path`, les donnees Grafana, les trois bases PostgreSQL, et les secrets
-du cluster (mots de passe ArgoCD et Gitea, cles de session).
+du cluster (mots de passe ArgoCD, cles de session).
 
 Le script arrete les pods concernes avant de copier : restaurer sous un
 PostgreSQL vivant produirait une base incoherente.
@@ -139,8 +139,7 @@ for h in "" git. argocd. grafana. demo. status. n8n.; do
 done
 ```
 
-Puis, dans l'ordre : ouvrir Gitea et verifier que les depots sont la, se
-connecter a ArgoCD, ouvrir Grafana.
+Puis, dans l'ordre : se connecter a ArgoCD, ouvrir Grafana.
 
 ---
 
@@ -190,9 +189,8 @@ ne repond sur 80/443.
 **Le DNS.** Porkbun n'a pas de provider Terraform officiel et les identifiants
 ne sont pas dans OCI. Etape manuelle, une seule fois grace a l'IP reservee.
 
-**Les depots Gitea.** Ils reviennent par la restauration (volumes + dump), pas
-par une reinstallation. Sans sauvegarde valide, ils sont perdus — c'est la
-raison d'etre de `scripts/backup-cluster.sh`.
+**Les depots.** Ils sont sur GitHub (showroom, tamagotchi-service, habit-game-saas) :
+rien a restaurer, ArgoCD les relit. Gitea a ete retire le 2026-12-06.
 
 **Le certificat TLS.** Il est reemis par Let's Encrypt, pas restaure. C'est
 volontaire : la cle privee n'a rien a faire dans une sauvegarde, et l'incident
@@ -216,4 +214,4 @@ Etat actuel du dispositif :
 - sauvegarde quotidienne a 03h17 UTC, timer systemd
 - une seule archive conservee, purgee apres envoi reussi
 - derniere archive verifiee le 2026-08-10 : 166 Mo, `integrity_check ok`,
-  112 tables dans le dump Gitea
+  dumps PostgreSQL inclus

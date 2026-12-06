@@ -121,6 +121,6 @@ YAML
 
 echo "=========================================="
 echo "✅ Base installations initiated!"
-echo "Note: Woodpecker CI will be configured in a separate step due to Gitea API requirements."
+echo "Note: CI runs on GitHub Actions (see the tamagotchi-service repository)."
 echo "=========================================="
 OUTER_EOF

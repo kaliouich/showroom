@@ -89,3 +89,6 @@ user-operator et topic-operator de Kafka (128 pour 218 et 188).
 
 `NodeCPURequestsHigh` / `NodeMemoryRequestsHigh` (85 %) et `PodUnschedulable` previennent avant le
 blocage (voir `k8s/monitoring/platform-alerts.yaml`).
+
+> Mise a jour 2026-12-06 : Gitea, son PostgreSQL et son runner ont ete retires du cluster ; les lignes
+> correspondantes ci-dessus sont historiques.

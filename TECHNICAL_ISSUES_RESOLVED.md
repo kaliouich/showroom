@@ -156,3 +156,7 @@ Command execution as the Gitea user in one pod. No account, token, SSH key or we
 3. Hardened: sign-in required for everything, private repositories by default, `/api/internal` answered 404 by the gateway (`HTTPRouteFilter` direct response), egress of the whole namespace denied by `NetworkPolicy` (only the runner may reach the Internet, never the cluster), alert on sustained CPU.
 **Lesson:**
 An internal API must never be reachable from the Internet, and a forge needs both a patch cadence and an egress policy. The blast radius stayed small because of choices made earlier (no Kubernetes permissions for the pod, no secret shared with other workloads) — and detection was the missing layer, not prevention alone.
+
+---
+
+**Mise a jour, 2026-12-06.** Gitea (et avec lui son runner, ses jobs Kaniko et son registre) a ete retire du cluster. Le code est sur GitHub, les images sont construites par GitHub Actions sur un runner ARM64 natif et publiees sur GHCR, ArgoCD lit GitHub. Les incidents 1, 3, 4 et 12 ci-dessus restent comme historique.

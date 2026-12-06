@@ -16,7 +16,6 @@ ACME_EMAIL="${ACME_EMAIL:?renseigner ACME_EMAIL dans /etc/showroom.env}"
 # Versions de charts
 CERT_MANAGER=v1.20.3
 ENVOY_GATEWAY=1.8.2
-GITEA=12.6.0
 KUBE_PROM=87.10.1
 LOKI=2.10.3
 TRIVY=0.33.2
@@ -30,7 +29,6 @@ wait_ns() { kubectl -n "$1" wait --for=condition=available --timeout=600s deploy
 step "prerequis"
 command -v helm >/dev/null || curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
 helm repo add jetstack https://charts.jetstack.io --force-update
-helm repo add gitea-charts https://dl.gitea.com/charts/ --force-update
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts --force-update
 helm repo add grafana https://grafana.github.io/helm-charts --force-update
 helm repo add aqua https://aquasecurity.github.io/helm-charts/ --force-update
@@ -93,20 +91,6 @@ helm upgrade --install trivy-operator aqua/trivy-operator \
   -n trivy-system --create-namespace --version "${TRIVY}" \
   --set operator.scanJobsConcurrentLimit=1 --set operator.scannerReportTTL=24h \
   --set serviceMonitor.enabled=true --set serviceMonitor.labels.release=kube-prometheus --wait
-
-step "PostgreSQL de Gitea (image officielle, hors du sous-chart Bitnami)"
-kubectl create ns gitea --dry-run=client -o yaml | kubectl apply -f -
-kubectl -n gitea get secret gitea-pg-credentials >/dev/null 2>&1 || \
-  kubectl -n gitea create secret generic gitea-pg-credentials --from-literal=password="$(openssl rand -hex 24)"
-kubectl apply -f /opt/showroom/k8s/gitea/postgres.yaml
-kubectl -n gitea rollout status statefulset/gitea-pg --timeout=300s
-
-step "Gitea ${GITEA}"
-helm upgrade --install gitea gitea-charts/gitea \
-  -n gitea --create-namespace --version "${GITEA}" \
-  -f /opt/showroom/k8s/gitea/values.yaml \
-  --set gitea.config.server.ROOT_URL="https://git.${DOMAIN}/" \
-  --wait --timeout 15m
 
 step "limites de ressources par namespace"
 kubectl apply -f /opt/showroom/k8s/limitranges/limitranges.yaml

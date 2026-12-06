@@ -36,7 +36,6 @@ zstd -dc "$WORK/a.tar.zst" | tar -C "$WORK" -xf -
 echo "=== volumes ==="
 # Les pods sont arretes pendant la copie : restaurer sous un PostgreSQL vivant
 # donnerait une base incoherente.
-kubectl scale deploy,statefulset --all --replicas=0 -n gitea 2>/dev/null || true
 kubectl scale deploy,statefulset --all --replicas=0 -n tamagotchi 2>/dev/null || true
 kubectl scale deploy --all --replicas=0 -n default 2>/dev/null || true
 sleep 20
@@ -44,12 +43,10 @@ sleep 20
 [ -f "$WORK/volumes/local-path.tar" ] && tar -C /data -xf "$WORK/volumes/local-path.tar"
 [ -f "$WORK/volumes/showcase.tar" ]   && tar -C /var/lib -xf "$WORK/volumes/showcase.tar"
 
-kubectl scale deploy,statefulset --all --replicas=1 -n gitea 2>/dev/null || true
 kubectl scale deploy,statefulset --all --replicas=1 -n tamagotchi 2>/dev/null || true
 kubectl scale deploy --all --replicas=1 -n default 2>/dev/null || true
 
 echo "=== attente des bases ==="
-kubectl -n gitea rollout status statefulset/gitea-pg --timeout=600s || true
 sleep 15
 
 echo "=== bases PostgreSQL ==="
@@ -60,7 +57,6 @@ restore_db() { # <ns> <pod> <conteneur> <user> <db> <fichier>
      psql -U $4 -d $5" < "$WORK/postgres/$6.sql" >/dev/null 2>&1 \
     && echo "  $6 restauree" || echo "  !! $6 en echec"
 }
-restore_db gitea gitea-pg-0 postgres gitea gitea gitea
 # Base CloudNativePG : on attend le cluster, puis on restaure dans le primaire sous le
 # superutilisateur postgres (connexion locale). Le Cluster doit avoir ete cree vide : son
 # amorcage par import (k8s/cnpg/tamagotchi-db.yaml) suppose l'ancien PostgreSQL, absent ici.
@@ -73,7 +69,7 @@ restore_db default "$(kubectl get pod -n default -l cnpg.io/cluster=habit-db,cnp
            postgres postgres habitgame habit
 
 echo "=== secrets ==="
-# Mots de passe ArgoCD et Gitea, cles de session, comptes visiteurs : sans eux
+# Mots de passe ArgoCD, cles de session, comptes visiteurs : sans eux
 # la plateforme fonctionne mais personne ne peut s'y connecter.
 python3 - "$WORK/manifests/all.yaml" <<'PY' > "$WORK/secrets.yaml" || true
 import sys, yaml
@@ -100,6 +96,5 @@ echo "=== restauration terminee ==="
 kubectl get pods -A --no-headers | grep -vE "Running|Completed" || echo "tous les pods sont sains"
 echo
 echo "Verifier ensuite :"
-echo "  - les depots dans Gitea"
 echo "  - la connexion ArgoCD"
 echo "  - l'emission du certificat : kubectl get certificate -A"

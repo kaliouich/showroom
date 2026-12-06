@@ -21,10 +21,6 @@ versions:
   loki: 2.10.3
   # renovate: datasource=helm depName=trivy-operator registryUrl=https://aquasecurity.github.io/helm-charts/
   trivy: 0.33.2
-  # Chart 12.7.0 (appVersion 1.27.0) ; l'image est forcee a 28.2.0 dans
-  # k8s/gitea/values.yaml. Voir TECHNICAL_ISSUES_RESOLVED.md, incident 12.
-  # renovate: datasource=helm depName=gitea registryUrl=https://dl.gitea.com/charts/
-  gitea: 12.7.0
   # renovate: datasource=github-releases depName=argoproj/argo-cd
   argocd: v3.4.12
   # renovate: datasource=helm depName=strimzi-kafka-operator registryUrl=https://strimzi.io/charts/
@@ -108,7 +104,7 @@ kube_prometheus_values:
       # Jusqu'ici sans storageSpec : le chart fait alors tourner Prometheus sur
       # un emptyDir, donc la retention ci-dessous ne valait que jusqu'au
       # prochain redemarrage du pod. Meme classe de bug que Grafana et
-      # Valkey/Gitea (voir issues.html, incidents 7 et le RUNBOOK-valkey) —
+      # Valkey (voir issues.html, incidents 7 et le RUNBOOK-valkey) —
       # une charge avec etat sur du stockage ephemere. Le SLO board a besoin
       # d'un historique qui survit reellement 30 jours, donc PVC ici aussi.
       retention: 30d
@@ -133,6 +129,3 @@ kube_prometheus_values:
         requests:
           cpu: 150m
           memory: 2400Mi
-
-# Les valeurs Helm de Gitea vivent dans k8s/gitea/values.yaml (source unique,
-# lue par le role platform) : elles sont versionnees avec le reste du durcissement.

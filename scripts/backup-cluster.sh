@@ -3,7 +3,7 @@
 #
 # Contenu de l'archive :
 #   - state.db     : la base k3s (SQLite), copiee a chaud via sqlite3 .backup
-#   - dumps SQL    : gitea, tamagotchi, habit-game (pg_dump, coherent)
+#   - dumps SQL    : tamagotchi, habit-game (pg_dump, coherent)
 #   - volumes      : les PV local-path + les donnees Grafana
 #   - manifestes   : tous les objets du cluster, pour reconstruire a l'identique
 #
@@ -50,7 +50,6 @@ dump() { # <ns> <pod> <conteneur> <user> <db> <fichier>
     && echo "  $6.sql ($(du -h "$WORK/postgres/$6.sql" | cut -f1))" \
     || { echo "  !! dump $6 echoue"; rm -f "$WORK/postgres/$6.sql"; }
 }
-dump gitea      gitea-pg-0 postgres gitea      gitea      gitea
 # Base CloudNativePG (k8s/cnpg/) : on dump le primaire du moment, sous le superutilisateur
 # postgres (connexion locale, sans mot de passe). Le role applicatif n'est plus superuser.
 dump tamagotchi "$(kubectl get pod -n tamagotchi -l cnpg.io/cluster=tamagotchi-db,cnpg.io/instanceRole=primary -o name 2>/dev/null | head -1 | cut -d/ -f2)" \

@@ -23,7 +23,7 @@ spec:
   # support. "standard" embarque les outils de sauvegarde ; arm64 disponible.
   imageName: ghcr.io/cloudnative-pg/postgresql:17.11-standard-trixie
 
-  # Comme gitea-pg : le proxy Linkerd a deja reinitialise des connexions vers le 5432, et la
+  # Le proxy Linkerd a deja reinitialise des connexions vers le 5432, et la
   # replication ouvre ses propres connexions entre les pods.
   inheritedMetadata:
     annotations:

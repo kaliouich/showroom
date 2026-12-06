@@ -3,7 +3,7 @@
 # ouvre en ecriture /-/quit (arret du processus) et /-/reload (rechargement de la
 # configuration) a quiconque atteint le port. La passerelle repond 404 avant que la
 # requete n'arrive : les sondes /-/healthy et /-/ready, elles, restent joignables.
-# Meme principe que k8s/gitea/httproute-hardening.yaml.
+# Meme principe que le filtre de passerelle qui protegeait Gitea (retire le 2026-12-06).
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: HTTPRouteFilter
 metadata:

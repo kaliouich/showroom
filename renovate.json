@@ -14,7 +14,6 @@
   "kubernetes": {
     "managerFilePatterns": [
       "/^k8s/.+\\.ya?ml$/",
-      "/^ci/.+\\.ya?ml$/",
       "/^n8n\\.yaml$/"
     ]
   },
@@ -34,14 +33,13 @@
     {
       "description": "Images construites sur le noeud, sans registre : rien a chercher en amont.",
       "matchPackageNames": [
-        "gitea-runner-ci",
         "event-feed",
         "showcase-website"
       ],
       "enabled": false
     },
     {
-      "description": "Le reste : un lot par semaine, relu avant fusion. Premiere regle, pour que les suivantes (majeures, Gitea) la surchargent.",
+      "description": "Le reste : un lot par semaine, relu avant fusion. Premiere regle, pour que les suivantes (majeures) la surchargent.",
       "matchPackageNames": [
         "*"
       ],
@@ -72,28 +70,6 @@
         "major"
       ],
       "enabled": false
-    },
-    {
-      "description": "Gitea est expose sur Internet (incident 12) : chart et image ensemble, a toute heure, fusion automatique des correctifs et mineures.",
-      "matchPackageNames": [
-        "gitea",
-        "gitea/gitea",
-        "docker.io/gitea/gitea"
-      ],
-      "groupName": "gitea",
-      "schedule": [
-        "at any time"
-      ],
-      "labels": [
-        "dependencies",
-        "security"
-      ],
-      "prPriority": 10,
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
-      "automerge": true
     }
   ],
   "vulnerabilityAlerts": {

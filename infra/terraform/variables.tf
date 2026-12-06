@@ -97,7 +97,7 @@ variable "ssh_public_key" {
 
 variable "repo_url" {
   type        = string
-  description = "Depot contenant infra/bootstrap. Doit etre joignable sans Gitea, qui n'existe plus a ce stade."
+  description = "Depot contenant infra/bootstrap. Depot GitHub : joignable meme quand le cluster n'existe plus."
   default     = "https://github.com/kaliouich/showroom.git"
 }
 

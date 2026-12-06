@@ -23,9 +23,9 @@ K3s a été installé via un script bash fourni par Rancher. Lors de l'installat
 Comment les applications sont-elles arrivées sur ce cluster ? Rien n'a été cliqué manuellement.
 
 1. **Le Bootstrapping (ArgoCD)** : ArgoCD a été installé manuellement (via des `kubectl apply -f install.yaml` de base) pour servir d'amorçage. 
-2. **L'installation via Helm** : Gitea et la stack Prometheus sont installés via **Helm**, le gestionnaire de paquets de Kubernetes. Helm regroupe des milliers de lignes de YAML en un "Chart" paramétrable.
-3. **Le flux GitOps (La communication ArgoCD -> Gitea -> K8s)** :
-   - ArgoCD scrute en permanence les dépôts Git sur Gitea via des requêtes HTTPS ou SSH.
+2. **L'installation via Helm** : La stack Prometheus et les opérateurs sont installés via **Helm**, le gestionnaire de paquets de Kubernetes. Helm regroupe des milliers de lignes de YAML en un "Chart" paramétrable.
+3. **Le flux GitOps (La communication ArgoCD -> GitHub -> K8s)** :
+   - ArgoCD scrute en permanence les dépôts Git sur GitHub via des requêtes HTTPS ou SSH.
    - Il lit les fichiers de configuration (Helm ou YAML bruts).
    - Il interroge la base de données interne de Kubernetes (`etcd`) via le `kube-apiserver` pour connaître l'état actuel.
    - S'il y a une différence (Drift), ArgoCD exécute les appels API (POST/PUT) vers le `kube-apiserver` pour créer ou modifier les ressources (Pods, Services, Ingress).

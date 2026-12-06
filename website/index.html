@@ -126,10 +126,10 @@
             <span class="arch-node__label">ArgoCD</span>
             <span class="arch-node__detail">GitOps</span>
           </div>
-          <div class="arch-node arch-node--gitea" data-node="gitea" data-accent="purple" tabindex="0">
+          <div class="arch-node arch-node--github" data-node="github" data-accent="purple" tabindex="0">
             <span class="arch-node__icon">🐙</span>
-            <span class="arch-node__label">Gitea</span>
-            <span class="arch-node__detail">Git Server</span>
+            <span class="arch-node__label">GitHub</span>
+            <span class="arch-node__detail">Git + CI</span>
           </div>
           <div class="arch-node arch-node--prometheus" data-node="prometheus" data-accent="purple" tabindex="0">
             <span class="arch-node__icon">📊</span>
@@ -736,7 +736,7 @@ kafkauser.kafka.strimzi.io/tamagotchi-producer  scram-sha-512   simple         T
           </div>
         </div>
         <p class="iac-card__desc" data-i18n="iac_ans_desc">Packages, firewall, K3s, Helm releases, manifests, images, backup timer. Ansible is used where Terraform would only have <code>local-exec</code>: it is idempotent, replays on a live cluster to correct drift, and turns Helm values into versioned files instead of leaving them buried in a release's state.</p>
-        <div class="hire-chips" data-i18n="iac_ans_chips"><span class="hire-chip">K3s</span><span class="hire-chip">cert-manager</span><span class="hire-chip">Envoy Gateway</span><span class="hire-chip">ArgoCD</span><span class="hire-chip">Linkerd</span><span class="hire-chip">Prometheus</span><span class="hire-chip">Gitea</span><span class="hire-chip">Kafka</span><span class="hire-chip">CloudNativePG</span><span class="hire-chip">Trivy</span><span class="hire-chip">Backups</span></div>
+        <div class="hire-chips" data-i18n="iac_ans_chips"><span class="hire-chip">K3s</span><span class="hire-chip">cert-manager</span><span class="hire-chip">Envoy Gateway</span><span class="hire-chip">ArgoCD</span><span class="hire-chip">Linkerd</span><span class="hire-chip">Prometheus</span><span class="hire-chip">Kafka</span><span class="hire-chip">CloudNativePG</span><span class="hire-chip">Trivy</span><span class="hire-chip">Backups</span></div>
         <a href="https://github.com/kaliouich/showroom/tree/main/infra/ansible" target="_blank" class="btn btn--ghost btn--sm" data-i18n="iac_ans_link">📂 Read the playbook →</a>
       </div>
     </div>
@@ -784,10 +784,10 @@ kafkauser.kafka.strimzi.io/tamagotchi-producer  scram-sha-512   simple         T
         </div>
         <span class="tool-card__badge" data-i18n="tool_readonly">Read Only</span>
       </a>
-      <a href="https://git.khalilaliouich.com/explore/repos" target="_blank" class="tool-card">
-        <div class="tool-card__icon-wrap tool-card__icon-wrap--gitea">🐙</div>
-        <h3 class="tool-card__name">Gitea</h3>
-        <p class="tool-card__desc" data-i18n="tool_gitea">Self-hosted Git server. Browse the Tamagotchi source code and K8s manifests.</p>
+      <a href="https://github.com/kaliouich/tamagotchi-service" target="_blank" class="tool-card">
+        <div class="tool-card__icon-wrap tool-card__icon-wrap--github">🐙</div>
+        <h3 class="tool-card__name">GitHub</h3>
+        <p class="tool-card__desc" data-i18n="tool_github">Public repository of the Tamagotchi service: source code, Kubernetes manifests and pipeline runs.</p>
         <div class="tool-card__creds">
           <code data-i18n="tool_public">Public repos</code>
         </div>
@@ -802,10 +802,10 @@ kafkauser.kafka.strimzi.io/tamagotchi-producer  scram-sha-512   simple         T
         </div>
         <span class="tool-card__badge tool-card__badge--live">● Live</span>
       </a>
-      <a href="https://git.khalilaliouich.com/khalil/tamagotchi-service/actions" target="_blank" class="tool-card">
-        <div class="tool-card__icon-wrap tool-card__icon-wrap--gitea">⚡</div>
-        <h3 class="tool-card__name">Gitea Actions</h3>
-        <p class="tool-card__desc" data-i18n="tool_gitea_actions">Native Continuous Integration pipeline compatible with GitHub Actions.</p>
+      <a href="https://github.com/kaliouich/tamagotchi-service/actions" target="_blank" class="tool-card">
+        <div class="tool-card__icon-wrap tool-card__icon-wrap--github">⚡</div>
+        <h3 class="tool-card__name">GitHub Actions</h3>
+        <p class="tool-card__desc" data-i18n="tool_github_actions">CI/CD pipeline: builds the ARM64 images, pushes them to GHCR, then ArgoCD deploys.</p>
         <div class="tool-card__creds">
            <code data-i18n="tool_public">Public repos</code>
         </div>
@@ -876,7 +876,7 @@ kafkauser.kafka.strimzi.io/tamagotchi-producer  scram-sha-512   simple         T
       <div class="footer__brand">
         <span>Khalil Aliouich</span>
       </div>
-      <p class="footer__text" data-i18n="footer_text">Built with K3s, ArgoCD, Prometheus, Grafana, Loki & Gitea — hosted on Oracle Cloud Always Free (ARM Ampere A1).</p>
+      <p class="footer__text" data-i18n="footer_text">Built with K3s, ArgoCD, Prometheus, Grafana, Loki & GitHub Actions — hosted on Oracle Cloud Always Free (ARM Ampere A1).</p>
       <div class="footer__links">
         <a href="#freelance" class="footer__link" data-i18n="nav2_contact">Work with me</a>
         <a href="issues.html" class="footer__link" data-i18n="issues_title">Technical Issues Resolved</a>

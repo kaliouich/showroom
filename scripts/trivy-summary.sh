@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Lecture rapide des rapports du trivy-operator, sans passer par Grafana.
 #   scripts/trivy-summary.sh           # resume du cluster
-#   scripts/trivy-summary.sh gitea     # un seul namespace
+#   scripts/trivy-summary.sh tamagotchi # un seul namespace
 # Les memes donnees sont dans le tableau de bord Grafana « Security — Trivy Scan Results ».
 set -euo pipefail
 

@@ -222,47 +222,10 @@ kubectl -n monitoring exec ${GRAFANA_POD} -- curl -s -X POST \
 echo "✅ Grafana dashboard created!"
 OUTER_EOF
 
-# --- Step 5: Push code to Gitea ---
+# --- Step 5: the code lives on GitHub ---
 echo ""
-echo "[5/5] 🐙 Pushing Tamagotchi code to Gitea..."
-$SSH_CMD << OUTER_EOF
-export KUBECONFIG=~/.kube/config
-
-# Wait for Gitea to be fully ready
-sleep 5
-
-# Get Gitea pod service URL
-GITEA_SVC="http://gitea-http.gitea.svc.cluster.local:3000"
-
-# Create repo in Gitea via API
-curl -s -X POST "\${GITEA_SVC}/api/v1/user/repos" \
-  -H "Content-Type: application/json" \
-  -u "khalil:<YOUR_ADMIN_PASSWORD>" \
-  -d '{"name": "tamagotchi-service", "description": "🐣 Tamagotchi as a Service — A fun 3-tier demo app", "auto_init": true, "default_branch": "main"}' 2>/dev/null || true
-
-# Clone, add files, push
-cd /tmp
-rm -rf tamagotchi-repo
-git clone "http://khalil:<YOUR_ADMIN_PASSWORD>@gitea-http.gitea.svc.cluster.local:3000/khalil/tamagotchi-service.git" tamagotchi-repo 2>/dev/null || \
-  git clone "http://khalil:<YOUR_ADMIN_PASSWORD>@localhost:3000/khalil/tamagotchi-service.git" tamagotchi-repo 2>/dev/null || true
-
-if [ -d tamagotchi-repo ]; then
-  cd tamagotchi-repo
-  cp -r ~/tamagotchi/api ./
-  cp -r ~/tamagotchi/frontend ./
-  cp ~/tamagotchi/tamagotchi-all.yaml ./k8s.yaml
-  git add .
-  git config user.email "khalil.aliouich@gmail.com"
-  git config user.name "Khalil"
-  git commit -m "feat: Initial Tamagotchi as a Service 🐣" 2>/dev/null || true
-  git push origin main 2>/dev/null || true
-  echo "✅ Code pushed to Gitea!"
-else
-  echo "⚠️ Could not clone Gitea repo (may not be fully ready). You can push manually later."
-fi
-
-rm -rf /tmp/tamagotchi-repo
-OUTER_EOF
+echo "[5/5] The Tamagotchi code is published at https://github.com/kaliouich/tamagotchi-service"
+echo "      (GitHub Actions builds the images, ArgoCD deploys from that repository)."
 
 echo ""
 echo "=========================================="
@@ -274,6 +237,6 @@ echo "   App:       http://demo.${NIP_DOMAIN}"
 echo "   API:       http://demo.${NIP_DOMAIN}/api/creatures"
 echo "   Metrics:   http://demo.${NIP_DOMAIN}/api/../metrics"
 echo "   Dashboard: http://grafana.${NIP_DOMAIN} (search 'Tamagotchi')"
-echo "   Code:      http://git.${NIP_DOMAIN}/khalil/tamagotchi-service"
+echo "   Code:      https://github.com/kaliouich/tamagotchi-service"
 echo ""
 echo "Next: Deploy the showcase website!"

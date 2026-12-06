@@ -20,6 +20,6 @@ ssh_ingress_cidr = "0.0.0.0/0"
 domain     = "khalilaliouich.com"
 acme_email = "vous@exemple.com"
 
-// Doit rester joignable quand le serveur est mort : donc pas Gitea.
+// Doit rester joignable quand le serveur est mort : donc un depot GitHub.
 repo_url      = "https://github.com/kaliouich/showroom.git"
 backup_bucket = "showroom-backups"

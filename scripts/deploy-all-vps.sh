@@ -40,7 +40,7 @@ echo "▶️  Running Phase 1: Bootstrap..."
 "${SCRIPT_DIR}/bootstrap.sh" "$VM_IP" "$SSH_KEY"
 pause_or_continue
 
-# --- Phase 2: Platform (ArgoCD, Prometheus, Grafana, Gitea) ---
+# --- Phase 2: Platform (ArgoCD, Prometheus, Grafana) ---
 echo "▶️  Running Phase 2: Platform & Monitoring..."
 "${SCRIPT_DIR}/phase2-platform.sh" "$VM_IP" "$SSH_KEY"
 pause_or_continue
@@ -68,5 +68,4 @@ echo "   🌐 Showcase:    http://showcase.khalilaliouich.com"
 echo "   🐣 Tamagotchi:  http://demo.khalilaliouich.com"
 echo "   🔄 ArgoCD:      https://argocd.khalilaliouich.com  (guest / <YOUR_GUEST_PASSWORD>)"
 echo "   📈 Grafana:     http://grafana.khalilaliouich.com   (admin / <YOUR_ADMIN_PASSWORD>)"
-echo "   🐙 Gitea:       http://git.khalilaliouich.com       (khalil / <YOUR_ADMIN_PASSWORD>)"
 echo "=================================================================="

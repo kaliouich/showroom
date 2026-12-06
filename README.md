@@ -21,7 +21,6 @@ graph TB
 
         subgraph "Plateforme"
             AC[ArgoCD]
-            GT["Gitea<br/>+ Actions"]
         end
 
         subgraph "Observabilité"
@@ -52,8 +51,8 @@ graph TB
     end
 
     U -->|HTTPS| EG
-    EG --> WS & TG & AC & GF & GT & UK & N8
-    GT -->|webhook| AC
+    EG --> WS & TG & AC & GF & UK & N8
+    GH["GitHub<br/>+ Actions + GHCR"] -->|dépôts| AC
     AC -->|sync| TG
     TG -->|métriques custom| PR
     PR --> GF

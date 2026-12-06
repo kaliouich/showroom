@@ -1,4 +1,4 @@
-# Alertes de capacite et de CI. Elles couvrent ce qui est reste invisible pendant
+# Alertes de capacite et de jobs. Elles couvrent ce qui est reste invisible pendant
 # des heures le 2026-10-25 : le noeud etait plein en CPU *demande* (97 %) alors
 # que l'usage reel tournait autour de 50 %, et les brokers Kafka sont restes
 # Pending sans qu'aucune alerte ne parte. Les regles par defaut de
@@ -111,15 +111,6 @@ spec:
     - name: ci.pipeline
       interval: 1m
       rules:
-        - alert: GiteaRunnerDown
-          expr: kube_deployment_status_replicas_available{namespace="gitea",deployment="gitea-act-runner"} < 1
-          for: 15m
-          labels:
-            severity: warning
-            product: ci
-          annotations:
-            summary: "Le runner Gitea Actions est arrete"
-            description: "Plus aucune pipeline ne tourne : les pushes ne produisent plus d'image."
         # Remplace KubeJobFailed (regle du chart), qui reste active tant que l'objet Job
         # echoue existe : un job linkerd-heartbeat tombe en echec il y a 113 jours
         # alertait encore, alors que toutes les executions suivantes reussissent.
@@ -134,23 +125,6 @@ spec:
           annotations:
             summary: "Le job {{ $labels.namespace }}/{{ $labels.job_name }} a echoue"
             description: "kubectl -n {{ $labels.namespace }} describe job {{ $labels.job_name }}"
-        - alert: CIBuildFailed
-          expr: increase(kube_job_status_failed{namespace="ci-builds"}[30m]) > 0
-          labels:
-            severity: warning
-            product: ci
-          annotations:
-            summary: "Un build d'image a echoue ({{ $labels.job_name }})"
-            description: "kubectl -n ci-builds logs job/{{ $labels.job_name }} --all-containers"
-        - alert: CIBuildStuck
-          expr: max by (pod) (kube_pod_status_phase{namespace="ci-builds",phase="Pending"}) == 1
-          for: 10m
-          labels:
-            severity: warning
-            product: ci
-          annotations:
-            summary: "Un build attend depuis 10 min ({{ $labels.pod }})"
-            description: "Probablement faute de CPU reservable sur le noeud."
 ---
 # Resultats des scans Trivy (trivy-operator, un passage par jour). Le tableau de bord
 # « Security — Trivy Scan Results » (k8s/monitoring/trivy-dashboard.yaml) sert a les lire.

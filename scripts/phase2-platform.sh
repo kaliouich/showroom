@@ -3,7 +3,7 @@ set -euo pipefail
 
 # =============================================================================
 # Phase 2 — Platform Services
-# Deploys: ArgoCD, Gitea, Prometheus+Grafana+Loki
+# Deploys: ArgoCD, Prometheus+Grafana+Loki
 # Usage: ./phase2-platform.sh <VM_IP> <SSH_KEY_PATH>
 # =============================================================================
 
@@ -21,7 +21,7 @@ echo "=========================================="
 
 # --- Step 1: Deploy ArgoCD ---
 echo ""
-echo "[1/4] 🔄 Installing ArgoCD..."
+echo "[1/3] 🔄 Installing ArgoCD..."
 $SSH_CMD << OUTER_EOF
 export KUBECONFIG=~/.kube/config
 
@@ -98,67 +98,9 @@ ADMIN_PASS=\$(kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpa
 echo "   Admin: admin / \${ADMIN_PASS}"
 OUTER_EOF
 
-# --- Step 2: Deploy Gitea ---
+# --- Step 2: Deploy Prometheus + Grafana ---
 echo ""
-echo "[2/4] 🐙 Installing Gitea..."
-$SSH_CMD << OUTER_EOF
-export KUBECONFIG=~/.kube/config
-
-helm repo add gitea-charts https://dl.gitea.io/charts/
-helm repo update
-
-kubectl create namespace gitea 2>/dev/null || true
-
-helm install gitea gitea-charts/gitea \
-  --namespace gitea \
-  --set gitea.admin.username=khalil \
-  --set gitea.admin.password=<YOUR_ADMIN_PASSWORD> \
-  --set gitea.admin.email=khalil.aliouich@gmail.com \
-  --set gitea.config.server.DOMAIN=git.${NIP_DOMAIN} \
-  --set gitea.config.server.ROOT_URL=http://git.${NIP_DOMAIN} \
-  --set gitea.config.service.DISABLE_REGISTRATION=true \
-  --set persistence.size=5Gi \
-  --set resources.requests.memory=256Mi \
-  --set resources.limits.memory=512Mi \
-  --set resources.requests.cpu=100m \
-  --set resources.limits.cpu=500m \
-  --set postgresql.enabled=true \
-  --set postgresql-ha.enabled=false \
-  --set redis-cluster.enabled=false
-
-echo "Waiting for Gitea to be ready..."
-kubectl -n gitea rollout status statefulset/gitea --timeout=300s
-
-# Create Ingress for Gitea
-cat <<YAML | kubectl apply -f -
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: gitea-ingress
-  namespace: gitea
-spec:
-  ingressClassName: nginx
-  rules:
-  - host: git.${NIP_DOMAIN}
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: gitea-http
-            port:
-              number: 3000
-YAML
-
-echo "✅ Gitea installed!"
-echo "   URL: http://git.${NIP_DOMAIN}"
-echo "   Admin: khalil / <YOUR_ADMIN_PASSWORD>"
-OUTER_EOF
-
-# --- Step 3: Deploy Prometheus + Grafana ---
-echo ""
-echo "[3/4] 📊 Installing Prometheus + Grafana stack..."
+echo "[2/3] 📊 Installing Prometheus + Grafana stack..."
 $SSH_CMD << OUTER_EOF
 export KUBECONFIG=~/.kube/config
 
@@ -195,9 +137,9 @@ echo "   Prometheus: http://prometheus.${NIP_DOMAIN}"
 echo "   Grafana Admin: admin / <YOUR_ADMIN_PASSWORD>"
 OUTER_EOF
 
-# --- Step 4: Deploy Loki + Promtail ---
+# --- Step 3: Deploy Loki + Promtail ---
 echo ""
-echo "[4/4] 📝 Installing Loki + Promtail..."
+echo "[3/3] 📝 Installing Loki + Promtail..."
 $SSH_CMD << OUTER_EOF
 export KUBECONFIG=~/.kube/config
 
@@ -231,7 +173,6 @@ echo "=========================================="
 echo ""
 echo "All services are running:"
 echo "  🔄 ArgoCD:     https://argocd.${NIP_DOMAIN}  (guest / <YOUR_GUEST_PASSWORD>)"
-echo "  🐙 Gitea:      http://git.${NIP_DOMAIN}      (khalil / <YOUR_ADMIN_PASSWORD>)"
 echo "  📈 Grafana:     http://grafana.${NIP_DOMAIN}   (admin / <YOUR_ADMIN_PASSWORD>)"
 echo "  📊 Prometheus:  http://prometheus.${NIP_DOMAIN}"
 echo ""

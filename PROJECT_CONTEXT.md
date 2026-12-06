@@ -27,8 +27,8 @@ cliquant, plutôt que de croire un CV.
 
 ## Composants
 
-**Plateforme** — ArgoCD `v3.4.12` (GitOps), Gitea `1.26.1` (forge Git et
-registre), Linkerd `edge-26.6.3` (service mesh), Trivy Operator (analyse de vulnérabilités).
+**Plateforme** — ArgoCD `v3.4.12` (GitOps), GitHub (dépôts), GitHub Actions (CI) et GHCR (registre ;
+Gitea a été retiré le 2026-12-06), Linkerd `edge-26.6.3` (service mesh), Trivy Operator (analyse de vulnérabilités).
 
 **Observabilité** — kube-prometheus-stack `87.10.1` (Prometheus, Grafana,
 Alertmanager), Loki `2.9.3` avec Promtail, Uptime Kuma pour la surveillance
@@ -56,7 +56,7 @@ avant, en double avec les rôles Ansible, et ont été retirés le 2026-08-11.
 **`infra/ansible/`** — la couche cluster, en 5 rôles : `base` (paquets,
 pare-feu), `k3s`, `platform` (CRD Gateway API, cert-manager, Envoy Gateway, la
 Gateway et le ClusterIssuer, Linkerd, ArgoCD, kube-prometheus, Loki,
-Trivy, Gitea, les LimitRange), `apps` (le site, Tamagotchi, n8n, les routes
+Trivy, les LimitRange), `apps` (le site, Tamagotchi, n8n, les routes
 HTTP), `backup`. Contrairement à Terraform, il est idempotent et se rejoue sur
 un cluster existant pour corriger une dérive. Les valeurs Helm sont des
 fichiers versionnés (`infra/ansible/group_vars/all.yml`) plutôt qu'enfouies
@@ -79,7 +79,7 @@ dans [`infra/DISASTER-RECOVERY.md`](infra/DISASTER-RECOVERY.md).
 ## Exploitation
 
 **Sauvegardes** — quotidiennes à 03h17 UTC par timer systemd. L'archive
-contient la base K3s (copie SQLite cohérente), les dumps PostgreSQL de Gitea,
+contient la base K3s (copie SQLite cohérente), les dumps PostgreSQL de
 Tamagotchi et Habit Game, les volumes `local-path`, et l'ensemble des
 manifestes. Envoi vers OCI Object Storage, hors du nœud. Une seule archive est
 conservée, et la purge n'a lieu qu'après un envoi réussi : un échec ne détruit

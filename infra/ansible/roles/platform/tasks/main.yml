@@ -15,7 +15,6 @@
     repo_url: "{{ item.url }}"
   loop:
     - { name: jetstack, url: "https://charts.jetstack.io" }
-    - { name: gitea-charts, url: "https://dl.gitea.com/charts/" }
     - { name: prometheus-community, url: "https://prometheus-community.github.io/helm-charts" }
     - { name: grafana, url: "https://grafana.github.io/helm-charts" }
     - { name: aqua, url: "https://aquasecurity.github.io/helm-charts/" }
@@ -206,57 +205,7 @@
       trivyOperator:
         # Images construites sur le noeud, absentes de tout registre : l'operateur ne peut pas
         # les telecharger. Elles ne sont donc pas analysees par ce biais.
-        excludeImages: "broker-chaos:*,event-feed:*,gitea-runner-ci:*,showcase-website:*,viral-worker:*"
-
-# PostgreSQL de Gitea : image officielle (le sous-chart Bitnami est desactive, son image n'est
-# plus mise a jour). Le mot de passe est genere une fois, hors du depot.
-- name: Namespace et mot de passe PostgreSQL de Gitea
-  ansible.builtin.shell: |
-    set -eo pipefail
-    kubectl create ns gitea --dry-run=client -o yaml | kubectl apply -f -
-    kubectl -n gitea get secret gitea-pg-credentials >/dev/null 2>&1 || \
-      kubectl -n gitea create secret generic gitea-pg-credentials --from-literal=password="$(openssl rand -hex 24)"
-  args:
-    executable: /bin/bash
-  environment:
-    KUBECONFIG: "{{ kubeconfig }}"
-  changed_when: false
-
-- name: PostgreSQL de Gitea
-  kubernetes.core.k8s:
-    src: "{{ repo_root }}/k8s/gitea/postgres.yaml"
-    state: present
-    kubeconfig: "{{ kubeconfig }}"
-
-- name: Attendre PostgreSQL de Gitea
-  ansible.builtin.command: kubectl -n gitea rollout status statefulset/gitea-pg --timeout=300s
-  environment:
-    KUBECONFIG: "{{ kubeconfig }}"
-  changed_when: false
-
-- name: Gitea
-  kubernetes.core.helm:
-    name: gitea
-    chart_ref: gitea-charts/gitea
-    chart_version: "{{ versions.gitea }}"
-    release_namespace: gitea
-    create_namespace: true
-    wait: true
-    timeout: 20m
-    kubeconfig: "{{ kubeconfig }}"
-    values: "{{ lookup('file', repo_root ~ '/k8s/gitea/values.yaml') | from_yaml }}"
-
-# Durcissement de Gitea : filtrage des sorties du namespace et refus de
-# /api/internal a la passerelle (voir ces fichiers pour le pourquoi).
-- name: Durcissement Gitea (NetworkPolicy, filtre de la passerelle)
-  kubernetes.core.k8s:
-    src: "{{ item }}"
-    state: present
-    kubeconfig: "{{ kubeconfig }}"
-  loop:
-    - "{{ repo_root }}/k8s/gitea/networkpolicy.yaml"
-    - "{{ repo_root }}/k8s/gitea/httproute-hardening.yaml"
-    - "{{ repo_root }}/k8s/gitea/alerts.yaml"
+        excludeImages: "broker-chaos:*,event-feed:*,showcase-website:*,viral-worker:*"
 
 # Operateur Strimzi : il ne surveille que le namespace kafka. Le cluster Kafka
 # lui-meme (CR Kafka, KafkaNodePool, KafkaTopic, KafkaUser) est declare dans

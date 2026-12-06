@@ -133,7 +133,7 @@ const i18n = {
     iac_tf_link: "📂 Read the Terraform →",
     iac_ans_scope: "everything inside the machine and the cluster",
     iac_ans_desc: "Packages, firewall, K3s, Helm releases, manifests, images, backup timer. Ansible is used where Terraform would only have <code>local-exec</code>: it is idempotent, replays on a live cluster to correct drift, and turns Helm values into versioned files instead of leaving them buried in a release's state.",
-    iac_ans_chips: "<span class=\"hire-chip\">K3s</span><span class=\"hire-chip\">cert-manager</span><span class=\"hire-chip\">Envoy Gateway</span><span class=\"hire-chip\">ArgoCD</span><span class=\"hire-chip\">Linkerd</span><span class=\"hire-chip\">Prometheus</span><span class=\"hire-chip\">Gitea</span><span class=\"hire-chip\">Kafka</span><span class=\"hire-chip\">CloudNativePG</span><span class=\"hire-chip\">Trivy</span><span class=\"hire-chip\">Backups</span>",
+    iac_ans_chips: "<span class=\"hire-chip\">K3s</span><span class=\"hire-chip\">cert-manager</span><span class=\"hire-chip\">Envoy Gateway</span><span class=\"hire-chip\">ArgoCD</span><span class=\"hire-chip\">Linkerd</span><span class=\"hire-chip\">Prometheus</span><span class=\"hire-chip\">Kafka</span><span class=\"hire-chip\">CloudNativePG</span><span class=\"hire-chip\">Trivy</span><span class=\"hire-chip\">Backups</span>",
     iac_ans_link: "📂 Read the playbook →",
     iac_dr: "The full recovery procedure — including the three traps that cost me hours: the K3s cloud-provider flags that silently taint the node, Linkerd breaking ArgoCD's internal gRPC, and Oracle's Ubuntu image dropping ports 80 and 443 whatever the security list says.",
     iac_dr_link: "🚨 Disaster recovery runbook",
@@ -143,12 +143,12 @@ const i18n = {
     tool_argocd: 'GitOps continuous delivery. See application sync status, health, and history.',
     tool_grafana: 'Dashboards for metrics, Tamagotchi stats, and Loki log exploration.',
     tool_prometheus: 'Query raw metrics with PromQL. Explore Tamagotchi custom metrics.',
-    tool_gitea: 'Self-hosted Git server. Browse the Tamagotchi source code and K8s manifests.',
+    tool_github: 'Public repository of the Tamagotchi service: source code, Kubernetes manifests and pipeline runs.',
     tool_tamagotchi: 'The live 3-tier demo app. Adopt creatures, see metrics flow through the entire stack.',
     tool_readonly: 'Read Only', tool_viewer: 'Viewer', tool_noauth: 'No authentication',
     tool_public: 'Public repos', tool_interactive: 'Interactive!',
-    tool_gitea_actions: 'Native Continuous Integration pipeline compatible with GitHub Actions.', tool_linkerd: 'Ultralight Service Mesh providing observability, reliability, and security.', tool_public_login: 'Login via Gitea',
-    footer_text: 'Built with K3s, ArgoCD, Prometheus, Grafana, Loki & Gitea — hosted on Oracle Cloud Always Free (ARM Ampere A1).',
+    tool_github_actions: 'CI/CD pipeline: builds the ARM64 images, pushes them to GHCR, then ArgoCD deploys.', tool_linkerd: 'Ultralight Service Mesh providing observability, reliability, and security.', tool_public_login: 'Public access',
+    footer_text: 'Built with K3s, ArgoCD, Prometheus, Grafana, Loki & GitHub Actions — hosted on Oracle Cloud Always Free (ARM Ampere A1).',
     footer_powered: 'Powered by determination & free cloud credits',
     nav_about: '👤 About', nav_back: '← Back to Home',
     issues_badge: 'Troubleshooting', issues_title: 'Technical Issues Resolved', issues_subtitle: 'A deep dive into the engineering challenges faced and overcome while deploying this architecture on Oracle Cloud.',
@@ -224,7 +224,7 @@ const i18n = {
     issue_12_symptom: 'A <code>git clone</code> against the in-cluster Gitea failed with a <code>504</code> and error lines Gitea never prints. Inside the pod, the git user\'s global config contained a <code>packObjectsHook</code> pointing at a hidden script, and a process disguised as <code>kthreadd</code> was running. A cryptocurrency miner had been installed 24 days earlier.',
     issue_12_discarded: 'A flaky gateway (the 504 came from the server-side hook, not the network). A stolen account or token: the database showed a single user, no token, key or webhook added since July. A tampered deployment: the running image matched the last legitimate build and the repository history had no foreign commit.',
     issue_12_cause: 'Gitea 1.26.1 was reachable from the Internet with a public repository. CVE-2026-59774, fixed 60 days earlier, lets an anonymous request read server files through the markup endpoint, which discloses the internal token. That token opened the internal logger API, itself reachable through the public ingress, and a forged log line became a git hook executed on the next anonymous clone. The whole chain took 20 seconds, on October 1st. Nothing alerted for 24 days.',
-    issue_12_fix: 'Contained first, evidence preserved, then analysed from gateway logs, Prometheus and file timestamps. Rebuilt from scratch on Gitea 28.2.0 with new volumes and secrets, sign-in required, private repositories, <code>/api/internal</code> answered 404 by the gateway, the whole namespace denied egress by NetworkPolicy, and an alert on sustained CPU.',
+    issue_12_fix: 'Contained first, evidence preserved, then analysed from gateway logs, Prometheus and file timestamps. Rebuilt from scratch on Gitea 28.2.0 with new volumes and secrets, sign-in required, private repositories, <code>/api/internal</code> answered 404 by the gateway, the whole namespace denied egress by NetworkPolicy, and an alert on sustained CPU. Update, December 2026: Gitea has since been retired and the code moved to GitHub, which removes this attack surface altogether.',
     issue_12_lesson: 'An internal API must never be reachable from the Internet, and a forge needs a patch cadence and an egress policy. The blast radius stayed small thanks to earlier choices — no Kubernetes permission for the pod, no secret shared across workloads — but detection was the missing layer.',
     issue_13_title: "A Database Failover the API Could Not Survive (PostgreSQL to CloudNativePG)",
     issue_13_symptom: "While moving the demo database from a single Deployment to a three-instance CloudNativePG cluster, I killed the primary under continuous writes. Writes were down for 10 to 27 seconds, and the API was not built for it: no handler on the connection pool's error event, no connection or query timeout, no health probe. A dead idle connection could crash the Node process, and a hung query could block it for minutes.",
@@ -248,9 +248,9 @@ const i18n = {
     about_exp_title: "Professional experience",
     about_skills_title: "Technical skills",
     lab_infra_b: "K3s built from scratch (without Traefik) on Ubuntu 24.04 ARM64 · Envoy Gateway with the Gateway API (HTTPRoute, TLSRoute, GatewayClass) · Cert-Manager and automated TLS (Let's Encrypt) · iptables · Terraform (network and instance) and Ansible (system and cluster), rebuilding the whole platform from zero",
-    lab_gitops_b: "Self-hosted Gitea with an internal OCI registry · ArgoCD with automated sync, selfHeal and prune · Gitea Actions (act-runner running non-root, Kaniko build jobs) · public read-only access to the repository and its pipeline runs",
+    lab_gitops_b: "Public GitHub repositories · ArgoCD with automated sync, selfHeal and prune · GitHub Actions on a native ARM64 runner, images published on GHCR · public read-only access to the repository and its pipeline runs",
     lab_sec_b: "Trivy Operator with a daily scan (vulnerabilities, misconfigurations, exposed secrets) and a Grafana dashboard · Linkerd (mTLS, sidecar, Viz) · read-only RBAC for visitors · Kube-Prometheus-Stack with custom metrics · Grafana · Loki / Promtail · Alertmanager to Telegram · Uptime Kuma public status page",
-    lab_app_b: "Tamagotchi as a Service: 3-tier architecture (static HTML/JS frontend served by nginx, Node.js/Express API exposing Prometheus metrics, PostgreSQL), images built by Kaniko jobs inside the cluster, real-time Kubernetes dashboard on a read-only API",
+    lab_app_b: "Tamagotchi as a Service: 3-tier architecture (static HTML/JS frontend served by nginx, Node.js/Express API exposing Prometheus metrics, PostgreSQL), images built by GitHub Actions on an ARM64 runner and published on GHCR, real-time Kubernetes dashboard on a read-only API",
     lab_kafka_b: "Kafka 4.3.1 in KRaft mode (no ZooKeeper), 3 broker/controller nodes operated by Strimzi · Kafka / KafkaTopic / KafkaUser CRDs synchronized by ArgoCD · replicated topic (replication x3, min.insync.replicas=2) · idempotent producer (acks=all, partition keyed by entity so ordering is guaranteed) · consumer relayed over SSE",
     lab_res_b: "Broker metrics through Prometheus/Grafana and alert rules (offline partitions, no leader, unclean election, production errors) notified through Telegram · broker kill test through the site's own Chaos Button, with an n8n workflow doing the remediation · node CPU requests brought down from 97% to about 53%",
     lab_db: "PostgreSQL high availability",
@@ -469,7 +469,7 @@ const i18n = {
     iac_tf_link: "📂 Lire le Terraform →",
     iac_ans_scope: "tout ce qui se passe dans la machine et le cluster",
     iac_ans_desc: "Paquets, pare-feu, K3s, releases Helm, manifestes, images, timer de sauvegarde. Ansible intervient là où Terraform n'aurait que des <code>local-exec</code> : il est idempotent, se rejoue sur un cluster vivant pour corriger une dérive, et fait des valeurs Helm des fichiers versionnés au lieu de les laisser enfouies dans l'état d'une release.",
-    iac_ans_chips: "<span class=\"hire-chip\">K3s</span><span class=\"hire-chip\">cert-manager</span><span class=\"hire-chip\">Envoy Gateway</span><span class=\"hire-chip\">ArgoCD</span><span class=\"hire-chip\">Linkerd</span><span class=\"hire-chip\">Prometheus</span><span class=\"hire-chip\">Gitea</span><span class=\"hire-chip\">Kafka</span><span class=\"hire-chip\">CloudNativePG</span><span class=\"hire-chip\">Trivy</span><span class=\"hire-chip\">Sauvegardes</span>",
+    iac_ans_chips: "<span class=\"hire-chip\">K3s</span><span class=\"hire-chip\">cert-manager</span><span class=\"hire-chip\">Envoy Gateway</span><span class=\"hire-chip\">ArgoCD</span><span class=\"hire-chip\">Linkerd</span><span class=\"hire-chip\">Prometheus</span><span class=\"hire-chip\">Kafka</span><span class=\"hire-chip\">CloudNativePG</span><span class=\"hire-chip\">Trivy</span><span class=\"hire-chip\">Sauvegardes</span>",
     iac_ans_link: "📂 Lire le playbook →",
     iac_dr: "La procédure de reprise complète — avec les trois pièges qui m'ont coûté des heures : les drapeaux cloud-provider de K3s qui marquent le nœud sans un mot, Linkerd qui casse le gRPC interne d'ArgoCD, et l'image Ubuntu d'Oracle qui ferme les ports 80 et 443 quoi qu'en dise la security list.",
     iac_dr_link: "🚨 Runbook de reprise après sinistre",
@@ -479,12 +479,12 @@ const i18n = {
     tool_argocd: "Livraison continue GitOps. Statut de synchronisation, santé et historique des applications.",
     tool_grafana: "Tableaux de bord pour les métriques, stats Tamagotchi et logs avec Loki.",
     tool_prometheus: "Requêtez les métriques brutes en PromQL. Explorez les métriques custom du Tamagotchi.",
-    tool_gitea: "Serveur Git auto-hébergé. Parcourez le code source et les manifestes K8s.",
+    tool_github: "Dépôt public du service Tamagotchi : code source, manifestes Kubernetes et exécutions de la pipeline.",
     tool_tamagotchi: "L'application démo 3-tiers live. Adoptez des créatures et voyez les métriques traverser toute la stack.",
     tool_readonly: 'Lecture seule', tool_viewer: 'Visualiseur', tool_noauth: "Sans authentification",
     tool_public: 'Repos publics', tool_interactive: 'Interactif !',
-    tool_gitea_actions: "Pipeline d'intégration continue native compatible avec GitHub Actions.", tool_linkerd: "Service Mesh ultra-léger offrant observabilité, fiabilité et sécurité.", tool_public_login: 'Connexion via Gitea',
-    footer_text: "Construit avec K3s, ArgoCD, Prometheus, Grafana, Loki & Gitea — hébergé sur Oracle Cloud Always Free (ARM Ampere A1).",
+    tool_github_actions: "Pipeline CI/CD : construit les images ARM64, les envoie sur GHCR, puis ArgoCD déploie.", tool_linkerd: "Service Mesh ultra-léger offrant observabilité, fiabilité et sécurité.", tool_public_login: 'Accès public',
+    footer_text: "Construit avec K3s, ArgoCD, Prometheus, Grafana, Loki & GitHub Actions — hébergé sur Oracle Cloud Always Free (ARM Ampere A1).",
     footer_powered: 'Propulsé par la détermination et des crédits cloud gratuits',
     nav_about: '👤 À propos', nav_back: '← Retour à l\'Accueil',
     issues_badge: 'Dépannage', issues_title: 'Problèmes Techniques Résolus', issues_subtitle: 'Une plongée approfondie dans les défis d\'ingénierie rencontrés et surmontés lors du déploiement de cette architecture sur Oracle Cloud.',
@@ -560,7 +560,7 @@ const i18n = {
     issue_12_symptom: 'Un <code>git clone</code> vers le Gitea du cluster échouait en <code>504</code> avec des lignes d\'erreur que Gitea n\'écrit jamais. Dans le pod, la config git globale contenait un <code>packObjectsHook</code> pointant vers un script caché, et un processus déguisé en <code>kthreadd</code> tournait. Un mineur de cryptomonnaie y était installé depuis 24 jours.',
     issue_12_discarded: 'Une passerelle instable (le 504 venait du hook côté serveur, pas du réseau). Un compte ou un jeton volé : la base ne montrait qu\'un seul utilisateur, aucun jeton, clé ou webhook ajouté depuis juillet. Un déploiement altéré : l\'image en cours correspondait au dernier build légitime et l\'historique du dépôt n\'avait aucun commit étranger.',
     issue_12_cause: 'Gitea 1.26.1 était joignable depuis Internet avec un dépôt public. CVE-2026-59774, corrigée 60 jours plus tôt, permet à une requête anonyme de lire des fichiers du serveur via l\'endpoint markup, ce qui révèle le jeton interne. Ce jeton ouvrait l\'API interne du logger, elle-même joignable par l\'ingress public, et une ligne de log forgée devenait un hook git exécuté au clone anonyme suivant. Toute la chaîne a pris 20 secondes, le 1er octobre. Aucune alerte pendant 24 jours.',
-    issue_12_fix: 'Contenu d\'abord, preuves conservées, puis analyse à partir des logs de la passerelle, de Prometheus et des dates de fichiers. Reconstruit de zéro sur Gitea 28.2.0 avec volumes et secrets neufs, connexion obligatoire, dépôts privés, <code>/api/internal</code> renvoyant 404 depuis la passerelle, sorties du namespace entier interdites par NetworkPolicy, et une alerte sur le CPU soutenu.',
+    issue_12_fix: 'Contenu d\'abord, preuves conservées, puis analyse à partir des logs de la passerelle, de Prometheus et des dates de fichiers. Reconstruit de zéro sur Gitea 28.2.0 avec volumes et secrets neufs, connexion obligatoire, dépôts privés, <code>/api/internal</code> renvoyant 404 depuis la passerelle, sorties du namespace entier interdites par NetworkPolicy, et une alerte sur le CPU soutenu. Mise à jour, décembre 2026 : Gitea a depuis été retiré et le code a migré sur GitHub, ce qui supprime cette surface d\'attaque.',
     issue_12_lesson: 'Une API interne ne doit jamais être joignable depuis Internet, et une forge a besoin d\'un rythme de mises à jour et d\'une politique de sortie. Le rayon d\'impact est resté petit grâce à des choix antérieurs — aucun droit Kubernetes pour le pod, aucun secret partagé entre charges — mais la détection était la couche manquante.',
     issue_13_title: "Une bascule de base de données que l'API ne supportait pas (PostgreSQL vers CloudNativePG)",
     issue_13_symptom: "En déplaçant la base de démonstration d'un simple Deployment vers un cluster CloudNativePG de trois instances, j'ai tué le primaire sous écritures continues. Les écritures ont été coupées de 10 à 27 secondes, et l'API n'était pas faite pour ça : aucun gestionnaire sur l'événement d'erreur du pool de connexions, aucun délai de connexion ni de requête, aucune sonde de santé. Une connexion inactive morte pouvait faire planter le processus Node, et une requête bloquée pouvait l'immobiliser pendant des minutes.",
@@ -584,9 +584,9 @@ const i18n = {
     about_exp_title: "Expériences professionnelles",
     about_skills_title: "Compétences techniques",
     lab_infra_b: "K3s installé de zéro (sans Traefik) sur Ubuntu 24.04 ARM64 · Envoy Gateway avec la Gateway API (HTTPRoute, TLSRoute, GatewayClass) · Cert-Manager et TLS automatisé (Let's Encrypt) · iptables · Terraform (réseau et instance) et Ansible (système et cluster), qui reconstruisent toute la plateforme à partir de rien",
-    lab_gitops_b: "Gitea auto-hébergé avec registry OCI interne · ArgoCD avec synchronisation automatique, selfHeal et prune · Gitea Actions (act-runner non-root, jobs de build Kaniko) · accès public en lecture seule au dépôt et aux exécutions de la pipeline",
+    lab_gitops_b: "Dépôts GitHub publics · ArgoCD avec synchronisation automatique, selfHeal et prune · GitHub Actions sur un runner ARM64 natif, images publiées sur GHCR · accès public en lecture seule au dépôt et aux exécutions de la pipeline",
     lab_sec_b: "Trivy Operator avec un scan quotidien (vulnérabilités, mauvaises configurations, secrets exposés) et un tableau de bord Grafana · Linkerd (mTLS, sidecar, Viz) · RBAC en lecture seule pour les visiteurs · Kube-Prometheus-Stack avec métriques personnalisées · Grafana · Loki / Promtail · Alertmanager vers Telegram · page de statut publique Uptime Kuma",
-    lab_app_b: "Tamagotchi as a Service : architecture 3-tiers (frontend HTML/JS statique servi par nginx, API Node.js/Express exposant des métriques Prometheus, PostgreSQL), images construites par des jobs Kaniko dans le cluster, tableau de bord Kubernetes temps réel sur une API en lecture seule",
+    lab_app_b: "Tamagotchi as a Service : architecture 3-tiers (frontend HTML/JS statique servi par nginx, API Node.js/Express exposant des métriques Prometheus, PostgreSQL), images construites par GitHub Actions sur un runner ARM64 et publiées sur GHCR, tableau de bord Kubernetes temps réel sur une API en lecture seule",
     lab_kafka_b: "Kafka 4.3.1 en mode KRaft (sans ZooKeeper), 3 nœuds broker/contrôleur opérés par Strimzi · CRD Kafka / KafkaTopic / KafkaUser synchronisés par ArgoCD · topic répliqué (réplication x3, min.insync.replicas=2) · producteur idempotent (acks=all, partition choisie par entité pour garantir l'ordre) · consommateur relayé en SSE",
     lab_res_b: "Métriques des brokers via Prometheus/Grafana et règles d'alerte (partitions hors ligne, sans leader, élection non propre, erreurs de production) notifiées par Telegram · test de suppression de broker par le Chaos Button du site, avec un workflow n8n qui remédie · requests CPU du nœud ramenées de 97 % à environ 53 %",
     lab_db: "PostgreSQL haute disponibilité",
@@ -787,7 +787,6 @@ const terminalCommands = [
   { cmd: 'kubectl get httproutes --all-namespaces', output: [
     'NAMESPACE    NAME               HOSTNAMES',
     'argocd       argocd-route       ["argocd.khalilaliouich.com"]',
-    'gitea        gitea-route        ["git.khalilaliouich.com"]',
     'monitoring   grafana-route      ["grafana.khalilaliouich.com"]',
     'tamagotchi   demo-route         ["demo.khalilaliouich.com"]',
   ]},
@@ -795,7 +794,6 @@ const terminalCommands = [
     'cert-manager  cert-manager-v1.20.3',
     'cnpg  cloudnative-pg-0.29.2',
     'eg  gateway-helm-1.8.2',
-    'gitea  gitea-12.7.0',
     'habit-game  habit-game-0.1.0',
     'kube-prometheus  kube-prometheus-stack-87.10.1',
     'loki  loki-stack-2.10.3',
@@ -1135,8 +1133,8 @@ const ARCH_TOOLTIP_DATA = {
       fr: "L'implémentation de la Gateway API de Kubernetes, propulsée par le proxy Envoy, en remplacement d'un contrôleur Ingress classique."
     },
     role: {
-      en: 'Every hostname on khalilaliouich.com — this site, ArgoCD, Grafana, Gitea… — is routed through <b>one single Gateway</b> and its HTTPRoutes, terminating TLS with certificates issued by cert-manager.',
-      fr: 'Chaque sous-domaine de khalilaliouich.com — ce site, ArgoCD, Grafana, Gitea… — passe par une <b>Gateway unique</b> et ses HTTPRoutes, avec un TLS terminé par des certificats émis par cert-manager.'
+      en: 'Every hostname on khalilaliouich.com — this site, ArgoCD, Grafana, Linkerd… — is routed through <b>one single Gateway</b> and its HTTPRoutes, terminating TLS with certificates issued by cert-manager.',
+      fr: 'Chaque sous-domaine de khalilaliouich.com — ce site, ArgoCD, Grafana, Linkerd… — passe par une <b>Gateway unique</b> et ses HTTPRoutes, avec un TLS terminé par des certificats émis par cert-manager.'
     }
   },
   argocd: {
@@ -1148,21 +1146,21 @@ const ARCH_TOOLTIP_DATA = {
       fr: "Un outil de livraison continue GitOps : il réconcilie en continu l'état réel du cluster avec les manifestes stockés dans Git."
     },
     role: {
-      en: 'It runs <b>four Applications</b>: the Tamagotchi manifests from Gitea, and Kafka, the PostgreSQL cluster and the habit game from GitHub. <b>selfHeal</b> and <b>prune</b> are enabled, so a manual kubectl edit is reverted to what is committed. The database itself is protected by <b>Prune=false</b>.',
-      fr: 'Il gère <b>quatre Applications</b> : les manifestes du Tamagotchi depuis Gitea, et Kafka, le cluster PostgreSQL et le jeu d\'habitudes depuis GitHub. <b>selfHeal</b> et <b>prune</b> sont activés : une modification kubectl manuelle est annulée pour revenir à ce qui est commité. La base elle-même est protégée par <b>Prune=false</b>.'
+      en: 'It runs <b>four Applications</b>: the Tamagotchi manifests, Kafka, the PostgreSQL cluster and the habit game, all read from GitHub. <b>selfHeal</b> and <b>prune</b> are enabled, so a manual kubectl edit is reverted to what is committed. The database itself is protected by <b>Prune=false</b>.',
+      fr: 'Il gère <b>quatre Applications</b> : les manifestes du Tamagotchi, Kafka, le cluster PostgreSQL et le jeu d\'habitudes, tous lus depuis GitHub. <b>selfHeal</b> et <b>prune</b> sont activés : une modification kubectl manuelle est annulée pour revenir à ce qui est commité. La base elle-même est protégée par <b>Prune=false</b>.'
     }
   },
-  gitea: {
+  github: {
     icon: '🐙', accent: 'purple',
-    title: { en: 'Gitea', fr: 'Gitea' },
-    badge: { en: 'Platform · Git', fr: 'Platform · Git' },
+    title: { en: 'GitHub', fr: 'GitHub' },
+    badge: { en: 'Platform · Git + CI', fr: 'Platform · Git + CI' },
     def: {
-      en: 'A lightweight, self-hosted Git service — the same core workflow as GitHub, running in a single low-memory pod.',
-      fr: 'Un service Git léger et auto-hébergé — le même workflow de base que GitHub, dans un seul pod peu gourmand en mémoire.'
+      en: 'The code host of the whole showroom: public repositories, and GitHub Actions for the pipeline.',
+      fr: 'L\'hébergeur de code de tout le showroom : dépôts publics, et GitHub Actions pour la pipeline.'
     },
     role: {
-      en: 'It hosts the source code of the Tamagotchi app, and its <b>Gitea Actions</b> runner executes the CI/CD pipeline (build, scan, push image). Read access is public, anonymous visitors included; only writing needs an account.',
-      fr: "Il héberge le code source de l'app Tamagotchi, et son runner <b>Gitea Actions</b> exécute le pipeline CI/CD (build, scan, push d'image). La lecture est publique, visiteurs anonymes compris ; seule l'écriture demande un compte."
+      en: 'It hosts the source code of the Tamagotchi app and of this showroom. A push to the Tamagotchi repository starts a <b>GitHub Actions</b> pipeline on a native ARM64 runner: check, build, push the images to GHCR, then commit the new tag that ArgoCD deploys. Read access is public; no secret is stored in the repositories.',
+      fr: "Il héberge le code source de l'app Tamagotchi et de ce showroom. Un push sur le dépôt Tamagotchi lance une pipeline <b>GitHub Actions</b> sur un runner ARM64 natif : vérification, build, envoi des images sur GHCR, puis commit du nouveau tag que ArgoCD déploie. La lecture est publique ; aucun secret n'est stocké dans les dépôts."
     }
   },
   prometheus: {
