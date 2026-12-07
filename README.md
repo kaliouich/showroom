@@ -83,7 +83,7 @@ graph TB
   alertes. Un bouton « tuer un broker » supprime l'un des trois pods sans arrêt
   propre : le flux continue (réplication 3, `min.insync.replicas=2`) et
   l'opérateur remet le broker en place. Le site reste en lecture seule ; un
-  petit service ([`broker-chaos`](kafka-apps/broker-chaos/)), seul autorisé à
+  petit service ([`broker-chaos`](apps/broker-chaos/)), seul autorisé à
   supprimer ces trois pods, refuse d'agir si le cluster est déjà dégradé.
   Limite assumée : les 3 brokers partagent la même VM.
 - **Les pannes rencontrées sont documentées**, causes racines et commandes de
@@ -96,8 +96,7 @@ graph TB
 ## Structure du dépôt
 
 ```
-website/          le site vitrine (Node.js, i18n FR/EN)
-kafka-apps/       les deux services Kafka de la démo (event-feed, broker-chaos)
+apps/             les sources : website/ (site Node.js, i18n FR/EN), event-feed/ et broker-chaos/ (services Kafka de la démo)
 docs/             contexte du projet, incidents résolus, guides
 k8s/              manifestes : RBAC, LimitRange, applications, n8n, routes, runbooks
 infra/terraform/  couche Oracle Cloud (réseau, instance, IP réservée)

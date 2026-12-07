@@ -1,11 +1,11 @@
-# Consumer du topic tamagotchi.events (source : kafka-apps/event-feed). Il vit
+# Consumer du topic tamagotchi.events (source : apps/event-feed). Il vit
 # dans le namespace kafka, hors maillage Linkerd, pour lire directement les
 # secrets que Strimzi genere (certificat du cluster et mot de passe SCRAM du
 # KafkaUser) sans les copier ailleurs.
 #
 # Image construite sur le noeud, comme le site vitrine :
 #   sudo nerdctl --address /run/k3s/containerd/containerd.sock --namespace k8s.io \
-#     build -t event-feed:vNN kafka-apps/event-feed
+#     build -t event-feed:vNN apps/event-feed
 ---
 apiVersion: apps/v1
 kind: Deployment

@@ -116,7 +116,7 @@ mettait Gitea à terre. Corrigé par un PVC — voir
 ## Structure du dépôt
 
 ```
-website/          le site vitrine (Node.js, i18n FR/EN)
+apps/website/     le site vitrine (Node.js, i18n FR/EN)
 tamagotchi/       l'application de démonstration
 k8s/              manifestes : RBAC, LimitRange, applications, runbooks
 infra/terraform/  couche Oracle Cloud

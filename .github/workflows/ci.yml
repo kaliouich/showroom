@@ -47,22 +47,22 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: website/package-lock.json
+          cache-dependency-path: apps/website/package-lock.json
 
       - name: Installer les dependances
-        working-directory: website
+        working-directory: apps/website
         run: npm ci
 
       - name: Audit des dependances
-        working-directory: website
+        working-directory: apps/website
         run: npm audit --audit-level=high
 
       - name: Verifier la syntaxe du serveur
-        working-directory: website
+        working-directory: apps/website
         run: node --check server.js
 
       - name: Construire l'image
-        run: docker build -t showcase-website:${{ github.sha }} ./website
+        run: docker build -t showcase-website:${{ github.sha }} ./apps/website
 
       - name: Trivy — vulnerabilites de l'image
         uses: aquasecurity/trivy-action@master
