@@ -205,7 +205,7 @@
       trivyOperator:
         # Images construites sur le noeud, absentes de tout registre : l'operateur ne peut pas
         # les telecharger. Elles ne sont donc pas analysees par ce biais.
-        excludeImages: "broker-chaos:*,event-feed:*,showcase-website:*,viral-worker:*"
+        excludeImages: "broker-chaos:*,event-feed:*,showcase-website:*"
 
 # Operateur Strimzi : il ne surveille que le namespace kafka. Le cluster Kafka
 # lui-meme (CR Kafka, KafkaNodePool, KafkaTopic, KafkaUser) est declare dans

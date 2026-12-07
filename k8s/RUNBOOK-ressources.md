@@ -33,7 +33,6 @@ Deux pieges rencontres :
 | LimitRange `monitoring` | 512 Mio / 50 m | 64 Mio / 10 m | 16 conteneurs, quelques dizaines de Mio utilises |
 | LimitRange `argocd` | 256 Mio / 25 m | 96 Mio / 10 m | 20 a 120 Mio utilises |
 | `argocd-application-controller` | 256 Mio / 25 m | 768 Mio / 50 m | 725 Mio au pic (sous-dimensionne) |
-| `viral-worker` | 1 Gio / 500 m | 192 Mio / 10 m | 58 Mio au pic, CPU nul |
 | Gitea | 256 Mio / 100 m, limite 512 Mio | 384 Mio / 25 m, limite 768 Mio | pic de 442 Mio : 14 % de marge avant OOM |
 | PostgreSQL de Gitea | 100 m | 25 m | p95 de 7 m |
 | init containers de Gitea | 128 Mio / 100 m | 64 Mio / 10 m | |
