@@ -334,6 +334,28 @@ app.get('/api/kafka/stats', async (req, res) => {
   res.json({ brokers, underReplicated: underRep, eventsStored: stored, p95Seconds: p95, consumerLag: lag, eventsPerSecond: rate });
 });
 
+// Observability figures for the home-page live panel. Every value is read from Prometheus;
+// a missing one stays null and the page shows a dash instead of a made-up number.
+// Alerts: k3s runs the scheduler, controller-manager and kube-proxy inside one process, so
+// nothing listens on the ports the stock rules scrape and their "...Down" alerts fire
+// permanently without meaning anything. They are left out of the count.
+app.get('/api/observability/stats', async (req, res) => {
+  const [up, targets, alerts, rules, series, historySeconds, dashboards] = await Promise.all([
+    promQuery('sum(up)'),
+    promQuery('count(up)'),
+    promQuery('count(ALERTS{alertstate="firing",severity=~"warning|critical",alertname!~"KubeProxyDown|KubeControllerManagerDown|KubeSchedulerDown"}) or vector(0)'),
+    promQuery('sum(prometheus_rule_group_rules)'),
+    promQuery('sum(prometheus_tsdb_head_series)'),
+    promQuery('time() - min(prometheus_tsdb_lowest_timestamp_seconds)'),
+    promQuery('max(grafana_stat_totals_dashboard)')
+  ]);
+  res.json({
+    targetsUp: up, targets, alertsFiring: alerts, alertRules: rules, series,
+    historyDays: historySeconds === null ? null : historySeconds / 86400,
+    dashboards
+  });
+});
+
 // Deliberately dependency-free: a liveness check must answer even if
 // Prometheus or the K8s API are unreachable, otherwise a monitoring outage
 // would also take down the probe that's supposed to report it.

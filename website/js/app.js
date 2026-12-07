@@ -32,6 +32,8 @@ const i18n = {
     live2_title: 'Live from the cluster', live2_updated: 'read at',
     live2_pods: 'Pods ready', live2_pg: 'PostgreSQL instances', live2_kafka: 'Kafka brokers', live2_lag: 'Consumer lag',
     live2_msgs: 'messages', live2_events: 'Events kept', live2_p95: 'Event latency, p95', live2_of: 'of',
+    live2_obs: 'Observability', live2_targets: 'Targets scraped', live2_alerts: 'Alerts firing', live2_rules: 'rules',
+    live2_series: 'Live metric series', live2_history: 'Metric history kept', live2_days: 'days', live2_dash: 'Grafana dashboards',
     live2_foot: '1 ARM server · 4 cores · 24 GB · Oracle Cloud, free tier',
     arch_badge: 'System Design', arch_title: 'Architecture Overview',
     arch_subtitle: 'A complete DevOps ecosystem running on a single ARM instance',
@@ -368,6 +370,8 @@ const i18n = {
     live2_title: 'En direct du cluster', live2_updated: 'relevé à',
     live2_pods: 'Pods prêts', live2_pg: 'Instances PostgreSQL', live2_kafka: 'Brokers Kafka', live2_lag: 'Retard du consommateur',
     live2_msgs: 'messages', live2_events: 'Événements conservés', live2_p95: 'Latence des événements, p95', live2_of: 'sur',
+    live2_obs: 'Observabilité', live2_targets: 'Cibles surveillées', live2_alerts: 'Alertes en cours', live2_rules: 'règles',
+    live2_series: 'Séries de métriques actives', live2_history: 'Historique conservé', live2_days: 'jours', live2_dash: 'Tableaux de bord Grafana',
     live2_foot: '1 serveur ARM · 4 cœurs · 24 Go · Oracle Cloud, offre gratuite',
     arch_badge: 'Conception', arch_title: "Vue d'ensemble de l'Architecture",
     arch_subtitle: "Un écosystème DevOps complet sur une seule instance ARM",
@@ -1502,9 +1506,10 @@ function initLivePanel() {
   const podReady = (p) => { const [a, b] = String(p.ready || '0/0').split('/'); return p.status === 'Running' && a === b; };
 
   async function refresh() {
-    let infra = null, kafka = null;
+    let infra = null, kafka = null, obs = null;
     try { const r = await fetch('/api/infra'); if (r.ok) infra = await r.json(); } catch (e) { /* tirets */ }
     try { const r = await fetch('/api/kafka/stats'); if (r.ok) kafka = await r.json(); } catch (e) { /* tirets */ }
+    try { const r = await fetch('/api/observability/stats'); if (r.ok) obs = await r.json(); } catch (e) { /* tirets */ }
     const states = [];
 
     if (infra && Array.isArray(infra.pods) && !infra.error) {
@@ -1530,6 +1535,22 @@ function initLivePanel() {
       if (num(kafka.eventsStored) !== null) setVal('lvEvents', Math.round(kafka.eventsStored).toLocaleString(currentLang === 'fr' ? 'fr-FR' : 'en-GB'));
       if (num(kafka.p95Seconds) !== null) setVal('lvP95', kafka.p95Seconds < 1 ? `${Math.round(kafka.p95Seconds * 1000)} ms` : `${kafka.p95Seconds.toFixed(1)} s`);
     } else { led('ledKafka', 'off'); led('ledLag', 'off'); states.push('warn'); }
+
+    // Observabilite : les voyants disent l'etat de la surveillance elle-meme. Ils ne pesent pas
+    // sur l'etat global du panneau (un job en echec ne rend pas la vitrine indisponible).
+    const nf = (v, d = 0) => Number(v).toLocaleString(currentLang === 'fr' ? 'fr-FR' : 'en-GB', { maximumFractionDigits: d });
+    if (obs && num(obs.targets) !== null && num(obs.targetsUp) !== null) {
+      setVal('lvTargets', nf(obs.targetsUp)); setVal('lvTargetsTotal', nf(obs.targets));
+      led('ledTargets', obs.targetsUp === obs.targets ? 'ok' : 'warn');
+    } else { led('ledTargets', 'off'); }
+    if (obs && num(obs.alertsFiring) !== null) {
+      setVal('lvAlerts', nf(obs.alertsFiring));
+      if (num(obs.alertRules) !== null) setVal('lvRules', nf(obs.alertRules));
+      led('ledAlerts', obs.alertsFiring === 0 ? 'ok' : 'warn');
+    } else { led('ledAlerts', 'off'); }
+    if (obs && num(obs.series) !== null) setVal('lvSeries', nf(obs.series));
+    if (obs && num(obs.historyDays) !== null) setVal('lvHistory', nf(obs.historyDays));
+    if (obs && num(obs.dashboards) !== null) setVal('lvDash', nf(obs.dashboards));
 
     panel.dataset.state = states.every(s => s === 'ok') ? 'ok' : 'warn';
     const tm = $('liveTime');

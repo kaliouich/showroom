@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=24">
   <meta name="theme-color" content="#040805">
-  <link rel="stylesheet" href="css/home.css?v=3">
+  <link rel="stylesheet" href="css/home.css?v=5">
   <link rel="stylesheet" href="css/matrix.css?v=3">
 </head>
 <body class="home">
@@ -80,6 +80,12 @@
         <div class="live__row"><dt><i class="live__led" id="ledLag" data-state="off"></i><span data-i18n="live2_lag">Consumer lag</span></dt><dd><b id="lvLag">—</b><span class="live__of" data-i18n="live2_msgs">messages</span></dd></div>
         <div class="live__row"><dt><i class="live__led" data-state="off" hidden></i><span data-i18n="live2_events">Events kept</span></dt><dd><b id="lvEvents">—</b></dd></div>
         <div class="live__row"><dt><i class="live__led" data-state="off" hidden></i><span data-i18n="live2_p95">Event latency, p95</span></dt><dd><b id="lvP95">—</b></dd></div>
+        <div class="live__row live__row--group"><dt data-i18n="live2_obs">Observability</dt></div>
+        <div class="live__row"><dt><i class="live__led" id="ledTargets" data-state="off"></i><span data-i18n="live2_targets">Targets scraped</span></dt><dd><b id="lvTargets">—</b><span class="live__of"><span data-i18n="live2_of">of</span> <span id="lvTargetsTotal">—</span></span></dd></div>
+        <div class="live__row"><dt><i class="live__led" id="ledAlerts" data-state="off"></i><span data-i18n="live2_alerts">Alerts firing</span></dt><dd><b id="lvAlerts">—</b><span class="live__of"><span data-i18n="live2_of">of</span> <span id="lvRules">—</span> <span data-i18n="live2_rules">rules</span></span></dd></div>
+        <div class="live__row"><dt><i class="live__led" data-state="off" hidden></i><span data-i18n="live2_series">Live metric series</span></dt><dd><b id="lvSeries">—</b></dd></div>
+        <div class="live__row"><dt><i class="live__led" data-state="off" hidden></i><span data-i18n="live2_history">Metric history kept</span></dt><dd><b id="lvHistory">—</b><span class="live__of" data-i18n="live2_days">days</span></dd></div>
+        <div class="live__row"><dt><i class="live__led" data-state="off" hidden></i><span data-i18n="live2_dash">Grafana dashboards</span></dt><dd><b id="lvDash">—</b></dd></div>
       </dl>
       <p class="live__foot" data-i18n="live2_foot">1 ARM server · 4 cores · 24 GB · Oracle Cloud, free tier</p>
     </aside>
