@@ -63,7 +63,7 @@ spec:
                   key: password
             - name: DECAY_INTERVAL_MS
               value: "15000"
-            # Publication des evenements vers Kafka (voir tamagotchi/api/events.js).
+            # Publication des evenements vers Kafka (voir api/events.js dans le depot kaliouich/tamagotchi-service).
             # Le mot de passe et le CA sont copies depuis le namespace kafka
             # par scripts/copy-kafka-secrets.sh.
             - name: KAFKA_BROKERS

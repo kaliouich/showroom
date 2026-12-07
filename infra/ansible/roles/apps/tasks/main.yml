@@ -47,7 +47,7 @@
     - "{{ repo_root }}/k8s/tamagotchi/slo-rules.yaml"
     - "{{ repo_root }}/k8s/tamagotchi/alertmanager-n8n.yaml"
     - "{{ repo_root }}/k8s/uptime-kuma/uptime-kuma-all.yaml"
-    - "{{ repo_root }}/n8n.yaml"
+    - "{{ repo_root }}/k8s/n8n.yaml"
 
 - name: Dashboards Grafana versionnes
   kubernetes.core.k8s:
@@ -104,7 +104,7 @@
 # la Gateway les rejette et il faut repasser.
 - name: Routes HTTP
   kubernetes.core.k8s:
-    src: "{{ repo_root }}/httproutes.yaml"
+    src: "{{ repo_root }}/k8s/httproutes.yaml"
     state: present
     kubeconfig: "{{ kubeconfig }}"
 

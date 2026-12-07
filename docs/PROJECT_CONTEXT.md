@@ -74,7 +74,7 @@ sudo ansible-playbook -i localhost, -c local site.yml           # plateforme
 
 Reconstruction complète depuis zéro : 45 à 60 minutes, dont l'essentiel en
 attente (émission du certificat, démarrage de Prometheus). Procédure détaillée
-dans [`infra/DISASTER-RECOVERY.md`](infra/DISASTER-RECOVERY.md).
+dans [`infra/DISASTER-RECOVERY.md`](../infra/DISASTER-RECOVERY.md).
 
 ## Exploitation
 
@@ -111,7 +111,7 @@ avant l'installation.
 **L'état de cluster sur `emptyDir`.** Valkey y stockait son `nodes.conf` :
 chaque recréation de pod lui faisait perdre son identité, cassait le cluster et
 mettait Gitea à terre. Corrigé par un PVC — voir
-[`k8s/RUNBOOK-valkey.md`](k8s/RUNBOOK-valkey.md).
+[`k8s/RUNBOOK-valkey.md`](../k8s/RUNBOOK-valkey.md).
 
 ## Structure du dépôt
 

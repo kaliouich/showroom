@@ -87,7 +87,7 @@ graph TB
   supprimer ces trois pods, refuse d'agir si le cluster est déjà dégradé.
   Limite assumée : les 3 brokers partagent la même VM.
 - **Les pannes rencontrées sont documentées**, causes racines et commandes de
-  résolution incluses : [`TECHNICAL_ISSUES_RESOLVED.md`](TECHNICAL_ISSUES_RESOLVED.md)
+  résolution incluses : [`docs/TECHNICAL_ISSUES_RESOLVED.md`](docs/TECHNICAL_ISSUES_RESOLVED.md)
   et la page [Issues](https://khalilaliouich.com/issues.html) du site.
 - **La CI publique** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml))
   scanne les secrets (gitleaks), construit et scanne l'image (Trivy), valide
@@ -97,8 +97,9 @@ graph TB
 
 ```
 website/          le site vitrine (Node.js, i18n FR/EN)
-tamagotchi/       l'application de démonstration
-k8s/              manifestes : RBAC, LimitRange, applications, runbooks
+kafka-apps/       les deux services Kafka de la démo (event-feed, broker-chaos)
+docs/             contexte du projet, incidents résolus, guides
+k8s/              manifestes : RBAC, LimitRange, applications, n8n, routes, runbooks
 infra/terraform/  couche Oracle Cloud (réseau, instance, IP réservée)
 infra/ansible/    couche Kubernetes, 5 rôles
 infra/bootstrap/  cloud-init, installation shell de secours, restauration
@@ -106,7 +107,7 @@ scripts/          sauvegarde quotidienne, détection de secrets
 ```
 
 Contexte complet, versions exactes des composants et pièges connus :
-[`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md).
+[`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md).
 
 ## Freelance
 

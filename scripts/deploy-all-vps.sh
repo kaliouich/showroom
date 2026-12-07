@@ -45,10 +45,8 @@ echo "▶️  Running Phase 2: Platform & Monitoring..."
 "${SCRIPT_DIR}/phase2-platform.sh" "$VM_IP" "$SSH_KEY"
 pause_or_continue
 
-# --- Phase 3: Tamagotchi App (Backend/Frontend/Postgres) ---
-echo "▶️  Running Phase 3: Tamagotchi Demo Application..."
-"${SCRIPT_DIR}/phase3-tamagotchi.sh" "$VM_IP" "$SSH_KEY"
-pause_or_continue
+# --- Phase 3 retiree : le Tamagotchi n'est plus deploye par ce script. Son code, sa CI et ses
+# images vivent dans https://github.com/kaliouich/tamagotchi-service ; ArgoCD (phase 2) le relit.
 
 # --- Phase 4: Showcase Website (v2 - Node.js Backend) ---
 echo "▶️  Running Phase 4: Premium Showcase Website..."

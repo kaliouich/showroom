@@ -176,4 +176,4 @@ echo "  🔄 ArgoCD:     https://argocd.${NIP_DOMAIN}  (guest / <YOUR_GUEST_PASS
 echo "  📈 Grafana:     http://grafana.${NIP_DOMAIN}   (admin / <YOUR_ADMIN_PASSWORD>)"
 echo "  📊 Prometheus:  http://prometheus.${NIP_DOMAIN}"
 echo ""
-echo "Next: Run phase3-tamagotchi.sh to deploy the demo app"
+echo "Next: the Tamagotchi is deployed by ArgoCD from github.com/kaliouich/tamagotchi-service"
