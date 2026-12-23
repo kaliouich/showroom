@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="matrix">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prestations DevOps avec agents IA | Khalil Aliouich</title>
+  <meta name="description" content="CI/CD, supervision, plateforme Kubernetes, environnements de test et passage aux microservices. Des agents IA préparent, un ingénieur vérifie. À partir de 2 000 € HT.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=24">
+  <meta name="theme-color" content="#040805">
+  <link rel="stylesheet" href="css/home.css?v=5">
+  <link rel="stylesheet" href="css/matrix.css?v=3">
+  <link rel="stylesheet" href="css/services.css?v=2">
+</head>
+<body class="home services">
+
+  <nav class="sitenav" id="nav" aria-label="Main">
+    <div class="sitenav__bar">
+      <a class="sitenav__brand" href="index.html">Khalil Aliouich</a>
+      <button class="sitenav__burger" id="hamburgerBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="sitenav__menu" id="navMenu">
+      <div class="sitenav__links">
+        <a href="index.html" class="nav__link" data-i18n="nav_home">Accueil</a>
+        <a href="#offres" class="nav__link" data-i18n="nav_offers">Prestations</a>
+        <a href="#methode" class="nav__link" data-i18n="nav_method">Méthode</a>
+        <a href="#questions" class="nav__link" data-i18n="nav_faq">Questions</a>
+        <a href="about.html" class="nav__link" data-i18n="nav_about">À propos</a>
+      </div>
+      <div class="sitenav__actions">
+        <div class="lang-switcher">
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+          <button class="lang-btn active" data-lang="fr" type="button">FR</button>
+        </div>
+        <a class="sitenav__cta" href="#contact" data-i18n="nav_quote">Demander un devis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="svc-hero">
+      <div class="svc-hero__text">
+        <h1 class="svc-hero__title" data-i18n="hero_title">La plateforme de ce site, branchée sur votre projet</h1>
+        <p class="svc-hero__lead" data-i18n="hero_lead">Des agents IA lisent votre dépôt et préparent la CI/CD, la supervision et l'infrastructure. Je relis et je teste chaque changement. Rien n'entre chez vous sans votre accord.</p>
+        <p class="svc-hero__price" data-i18n="hero_price">Prestations à partir de <strong>2 000 € HT</strong>, prix final sur devis.</p>
+        <div class="svc-actions">
+          <a href="#offres" class="btn btn--primary" data-i18n="hero_cta_offers">Voir les prestations</a>
+          <a href="#contact" class="btn btn--ghost" data-i18n="hero_cta_quote">Demander un devis</a>
+        </div>
+      </div>
+
+      <figure class="plug" aria-labelledby="plugTitle">
+        <figcaption class="plug__title" id="plugTitle" data-i18n="plug_title">Comment les agents se branchent</figcaption>
+        <ol class="plug__flow">
+          <li class="plug__node">
+            <strong data-i18n="plug_repo">Votre projet</strong>
+            <span data-i18n="plug_repo_d">Dépôt Git, application, cloud ou serveurs</span>
+          </li>
+          <li class="plug__node plug__node--agents">
+            <strong data-i18n="plug_agents">Les agents IA</strong>
+            <ul>
+              <li><b data-i18n="plug_a1">Analyse</b> <span data-i18n="plug_a1d">lit le code et fait l'état des lieux</span></li>
+              <li><b data-i18n="plug_a2">Livraison</b> <span data-i18n="plug_a2d">écrit la chaîne CI/CD</span></li>
+              <li><b data-i18n="plug_a3">Supervision</b> <span data-i18n="plug_a3d">prépare tableaux de bord et alertes</span></li>
+            </ul>
+          </li>
+          <li class="plug__node plug__node--gate">
+            <strong data-i18n="plug_gate">Contrôle humain</strong>
+            <span data-i18n="plug_gate_d">Je relis et je teste, vous validez</span>
+          </li>
+          <li class="plug__node plug__node--out">
+            <strong data-i18n="plug_out">Votre plateforme</strong>
+            <span data-i18n="plug_out_d">Déploiements automatiques, métriques, journaux, alertes</span>
+          </li>
+        </ol>
+        <p class="plug__live" id="plugLive" hidden></p>
+      </figure>
+    </header>
+
+    <section class="svc-section" id="offres">
+      <h2 class="svc-h2" data-i18n="offers_title">Les prestations et leurs prix de départ</h2>
+      <p class="svc-intro" data-i18n="offers_intro">Chaque prix est un minimum pour le périmètre indiqué. Il s'ajuste dans le devis selon votre projet.</p>
+
+      <h3 class="svc-group" data-i18n="group_plug">Brancher les agents sur votre projet</h3>
+
+      <article class="offer" id="cicd">
+        <div class="offer__body">
+          <h4 data-i18n="o1_title">CI/CD et supervision</h4>
+          <p class="offer__promise" data-i18n="o1_promise">Votre code est testé, construit et déployé automatiquement, et vous voyez tout de suite quand quelque chose casse.</p>
+          <ul class="offer__list">
+            <li data-i18n="o1_i1">Chaîne GitHub Actions ou GitLab CI&nbsp;: tests, image, analyse, déploiement</li>
+            <li data-i18n="o1_i2">Prometheus et Grafana avec tableaux de bord et alertes utiles</li>
+            <li data-i18n="o1_i3">Documentation et passation à votre équipe</li>
+          </ul>
+          <p class="offer__scope" data-i18n="o1_scope">Prix de départ pour une application et un environnement.</p>
+        </div>
+        <div class="offer__price">
+          <span data-i18n="from">À partir de</span>
+          <div class="offer__amount"><strong data-i18n="o1_price">2 000 €</strong> <span data-i18n="ht">HT</span></div>
+          <a class="btn btn--ghost offer__ask" data-offer="o1_title" href="mailto:khalil.aliouich@gmail.com" data-i18n="ask">Demander ce devis</a>
+        </div>
+      </article>
+
+      <article class="offer" id="securite">
+        <div class="offer__body">
+          <h4 data-i18n="o2_title">Sécurité dans la chaîne de livraison</h4>
+          <p class="offer__promise" data-i18n="o2_promise">Les failles connues sont repérées et bloquées avant d'arriver en production.</p>
+          <ul class="offer__list">
+            <li data-i18n="o2_i1">Analyse des images avec Trivy et inventaire des composants (SBOM)</li>
+            <li data-i18n="o2_i2">Gestion des secrets&nbsp;: plus de mot de passe dans le code</li>
+            <li data-i18n="o2_i3">Droits d'accès et règles réseau revus et écrits dans Git</li>
+          </ul>
+          <p class="offer__scope" data-i18n="o2_scope">Prix de départ pour une chaîne de livraison existante.</p>
+        </div>
+        <div class="offer__price">
+          <span data-i18n="from">À partir de</span>
+          <div class="offer__amount"><strong data-i18n="o2_price">3 000 €</strong> <span data-i18n="ht">HT</span></div>
+          <a class="btn btn--ghost offer__ask" data-offer="o2_title" href="mailto:khalil.aliouich@gmail.com" data-i18n="ask">Demander ce devis</a>
+        </div>
+      </article>
+
+      <article class="offer" id="incidents">
+        <div class="offer__body">
+          <h4 data-i18n="o3_title">Réparation automatique des incidents</h4>
+          <p class="offer__promise" data-i18n="o3_promise">Les pannes qui reviennent se réparent seules. Les autres vous arrivent avec les informations pour agir.</p>
+          <ul class="offer__list">
+            <li data-i18n="o3_i1">Alertes reliées à des scénarios automatiques avec n8n</li>
+            <li data-i18n="o3_i2">Une fiche d'intervention claire pour chaque alerte</li>
+            <li data-i18n="o3_i3">Essais de panne avant la mise en service</li>
+          </ul>
+          <p class="offer__scope" data-i18n="o3_scope">Prix de départ pour trois scénarios, avec une supervision déjà en place.</p>
+        </div>
+        <div class="offer__price">
+          <span data-i18n="from">À partir de</span>
+          <div class="offer__amount"><strong data-i18n="o3_price">3 500 €</strong> <span data-i18n="ht">HT</span></div>
+          <a class="btn btn--ghost offer__ask" data-offer="o3_title" href="mailto:khalil.aliouich@gmail.com" data-i18n="ask">Demander ce devis</a>
+        </div>
+      </article>
+
+      <h3 class="svc-group" data-i18n="group_platform">Construire votre plateforme</h3>
+
+      <article class="offer" id="donnees">
+        <div class="offer__body">
+          <h4 data-i18n="o4_title">Bases de données et messages en haute disponibilité</h4>
+          <p class="offer__promise" data-i18n="o4_promise">PostgreSQL et Kafka tiennent quand un serveur tombe, et vos sauvegardes se restaurent vraiment.</p>
+          <ul class="offer__list">
+            <li data-i18n="o4_i1">PostgreSQL avec CloudNativePG, Kafka avec Strimzi</li>
+            <li data-i18n="o4_i2">Sauvegardes et test de restauration</li>
+            <li data-i18n="o4_i3">Migration des données répétée avant le jour J</li>
+          </ul>
+          <p class="offer__scope" data-i18n="o4_scope">Prix de départ pour une base ou un cluster Kafka, sur un Kubernetes existant.</p>
+        </div>
+        <div class="offer__price">
+          <span data-i18n="from">À partir de</span>
+          <div class="offer__amount"><strong data-i18n="o4_price">4 500 €</strong> <span data-i18n="ht">HT</span></div>
+          <a class="btn btn--ghost offer__ask" data-offer="o4_title" href="mailto:khalil.aliouich@gmail.com" data-i18n="ask">Demander ce devis</a>
+        </div>
+      </article>
+
+      <article class="offer" id="plateforme">
+        <div class="offer__body">
+          <h4 data-i18n="o5_title">Plateforme Kubernetes et GitOps</h4>
+          <p class="offer__promise" data-i18n="o5_promise">Le même système que celui de ce site, installé dans votre entreprise, sur votre cloud ou vos serveurs.</p>
+          <ul class="offer__list">
+            <li data-i18n="o5_i1">Infrastructure écrite avec Terraform et Ansible</li>
+            <li data-i18n="o5_i2">Déploiements par ArgoCD, passerelle et certificats TLS</li>
+            <li data-i18n="o5_i3">Métriques et journaux avec Prometheus, Grafana et Loki</li>
+          </ul>
+          <p class="offer__scope" data-i18n="o5_scope">Prix de départ pour un cluster. AWS, Azure, OpenStack ou serveurs physiques.</p>
+        </div>
+        <div class="offer__price">
+          <span data-i18n="from">À partir de</span>
+          <div class="offer__amount"><strong data-i18n="o5_price">6 000 €</strong> <span data-i18n="ht">HT</span></div>
+          <a class="btn btn--ghost offer__ask" data-offer="o5_title" href="mailto:khalil.aliouich@gmail.com" data-i18n="ask">Demander ce devis</a>
+        </div>
+      </article>
+
+      <article class="offer" id="idp">
+        <div class="offer__body">
+          <h4 data-i18n="o6_title">Plateforme interne pour les développeurs (IDP)</h4>
+          <p class="offer__promise" data-i18n="o6_promise">Vos développeurs créent eux-mêmes un environnement de test complet et natif cloud, puis le suppriment, sans attendre l'équipe d'exploitation.</p>
+          <ul class="offer__list">
+            <li data-i18n="o6_i1">Modèles d'environnements&nbsp;: application, base de données, file de messages</li>
+            <li data-i18n="o6_i2">Création depuis un portail comme Backstage ou par pull request</li>
+            <li data-i18n="o6_i3">Durée de vie, suppression automatique et limites de ressources</li>
+          </ul>
+          <p class="offer__scope" data-i18n="o6_scope">Prix de départ pour deux modèles d'environnement, sur un Kubernetes existant.</p>
+        </div>
+        <div class="offer__price">
+          <span data-i18n="from">À partir de</span>
+          <div class="offer__amount"><strong data-i18n="o6_price">9 000 €</strong> <span data-i18n="ht">HT</span></div>
+          <a class="btn btn--ghost offer__ask" data-offer="o6_title" href="mailto:khalil.aliouich@gmail.com" data-i18n="ask">Demander ce devis</a>
+        </div>
+      </article>
+
+      <h3 class="svc-group" data-i18n="group_app">Transformer votre application</h3>
+
+      <article class="offer" id="microservices">
+        <div class="offer__body">
+          <h4 data-i18n="o7_title">Du monolithe aux microservices</h4>
+          <p class="offer__promise" data-i18n="o7_promise">On découpe votre application un service à la fois. L'ancienne version continue de tourner pendant le travail.</p>
+          <ul class="offer__list">
+            <li data-i18n="o7_i1">Carte de l'application et plan de découpage</li>
+            <li data-i18n="o7_i2">Premier service extrait, trafic basculé petit à petit</li>
+            <li data-i18n="o7_i3">Chaque service livré avec sa CI/CD et sa supervision</li>
+          </ul>
+          <p class="offer__scope" data-i18n="o7_scope">Prix de départ pour le plan de découpage et le premier service. Les suivants sont chiffrés un par un.</p>
+        </div>
+        <div class="offer__price">
+          <span data-i18n="from">À partir de</span>
+          <div class="offer__amount"><strong data-i18n="o7_price">15 000 €</strong> <span data-i18n="ht">HT</span></div>
+          <a class="btn btn--ghost offer__ask" data-offer="o7_title" href="mailto:khalil.aliouich@gmail.com" data-i18n="ask">Demander ce devis</a>
+        </div>
+      </article>
+
+      <div class="svc-note">
+        <h3 data-i18n="note_title">Comment lire ces prix</h3>
+        <p data-i18n="note_text">Ce sont des prix «&nbsp;à partir de&nbsp;», hors taxes. Le montant final dépend de la taille du projet, du nombre d'applications et d'environnements, du cloud utilisé et de vos règles de sécurité. Après un premier échange, vous recevez un devis écrit. Rien ne commence sans votre accord. L'hébergement et les abonnements de votre cloud ne sont pas compris.</p>
+      </div>
+    </section>
+
+    <section class="svc-section" id="methode">
+      <h2 class="svc-h2" data-i18n="method_title">Comment se passe une prestation</h2>
+      <ol class="steps">
+        <li><h3 data-i18n="s1_t">Premier échange</h3><p data-i18n="s1_d">Vous décrivez votre projet et ce qui vous bloque aujourd'hui.</p></li>
+        <li><h3 data-i18n="s2_t">État des lieux et devis</h3><p data-i18n="s2_d">Avec un accès en lecture, les agents analysent votre dépôt. Vous recevez le périmètre, le prix et le délai par écrit.</p></li>
+        <li><h3 data-i18n="s3_t">Préparation</h3><p data-i18n="s3_d">Les agents préparent les changements sous forme de pull requests.</p></li>
+        <li><h3 data-i18n="s4_t">Contrôle</h3><p data-i18n="s4_d">Je relis et je teste. Vous validez avant la fusion.</p></li>
+        <li><h3 data-i18n="s5_t">Passation</h3><p data-i18n="s5_d">Le code et la documentation restent chez vous. Je montre à votre équipe comment s'en servir.</p></li>
+      </ol>
+    </section>
+
+    <section class="svc-section" id="preuves">
+      <h2 class="svc-h2" data-i18n="proof_title">Vérifiez avant de commander</h2>
+      <p class="svc-intro" data-i18n="proof_intro">La plateforme de référence tourne sur ce site. Vous pouvez la regarder fonctionner.</p>
+      <ul class="proof">
+        <li><a href="index.html#live" data-i18n="p1_t">Le cluster en direct</a><span data-i18n="p1_d">Pods, bases de données, Kafka et alertes, lus en temps réel.</span></li>
+        <li><a href="index.html#selfhealing" data-i18n="p2_t">La réparation automatique</a><span data-i18n="p2_d">Provoquez une panne et regardez le système la corriger.</span></li>
+        <li><a href="issues.html" data-i18n="p3_t">Les incidents résolus</a><span data-i18n="p3_d">De vrais problèmes rencontrés ici, avec leur cause et la correction.</span></li>
+        <li><a href="https://github.com/kaliouich/showroom" target="_blank" rel="noopener" data-i18n="p4_t">Le code sur GitHub</a><span data-i18n="p4_d">Terraform, Ansible et manifestes Kubernetes.</span></li>
+      </ul>
+      <p class="svc-honest" data-i18n="proof_honest">L'IDP et le passage aux microservices ne sont pas en démonstration sur ce site. Pour le reste de mon parcours&nbsp;: 13 ans d'expérience et la certification CKA, détaillés sur la page <a href="about.html">À propos</a>.</p>
+    </section>
+
+    <section class="svc-section" id="questions">
+      <h2 class="svc-h2" data-i18n="faq_title">Questions fréquentes</h2>
+      <div class="faq">
+        <details>
+          <summary data-i18n="q1">Faut-il déjà utiliser Kubernetes&nbsp;?</summary>
+          <p data-i18n="a1">Non. La CI/CD et la supervision fonctionnent aussi avec des serveurs classiques ou un service géré. Pour les offres qui demandent un cluster existant, c'est écrit sous la prestation.</p>
+        </details>
+        <details>
+          <summary data-i18n="q2">Que font les agents IA, et que faites-vous&nbsp;?</summary>
+          <p data-i18n="a2">Les agents font le travail long et répétitif&nbsp;: lire le code, écrire les fichiers de configuration, préparer les tableaux de bord. Je décide de l'architecture, je relis, je teste et je réponds de ce qui est livré.</p>
+        </details>
+        <details>
+          <summary data-i18n="q3">Mon code est-il envoyé à une IA&nbsp;?</summary>
+          <p data-i18n="a3">Les agents utilisent des modèles d'IA en ligne, donc une partie de votre code leur est envoyée pour être analysée. Avant de commencer, on fixe par écrit ce qu'ils ont le droit de lire. Si votre code ne doit pas sortir de chez vous, dites-le dès le premier échange.</p>
+        </details>
+        <details>
+          <summary data-i18n="q4">Les agents modifient-ils la production tout seuls&nbsp;?</summary>
+          <p data-i18n="a4">Non. Ils proposent des changements. Ces changements sont relus, testés et validés avant d'être appliqués.</p>
+        </details>
+        <details>
+          <summary data-i18n="q5">Travaillez-vous à distance&nbsp;?</summary>
+          <p data-i18n="a5">Oui, en France et en Europe. Sur site sur demande.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="svc-section svc-contact" id="contact">
+      <h2 class="svc-h2" data-i18n="contact_title">Parlons de votre projet</h2>
+      <p class="svc-intro" data-i18n="contact_text">Écrivez en quelques lignes ce que vous avez et ce que vous voulez obtenir. Je réponds sous 48 heures.</p>
+      <div class="svc-actions">
+        <a class="btn btn--primary offer__ask" data-offer="" href="mailto:khalil.aliouich@gmail.com" data-i18n="contact_mail">Écrire un e-mail</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/khalil-aliouich-90b53798/" target="_blank" rel="noopener" data-i18n="contact_linkedin">Me contacter sur LinkedIn</a>
+      </div>
+      <p class="svc-mail">khalil.aliouich@gmail.com</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__content">
+      <div class="footer__brand"><span>Khalil Aliouich</span></div>
+      <p class="footer__text" data-i18n="footer_text">DevOps et plateformes cloud.</p>
+      <div class="footer__links">
+        <a href="index.html" class="footer__link" data-i18n="nav_home">Accueil</a>
+        <a href="about.html" class="footer__link" data-i18n="nav_about">À propos</a>
+        <a href="issues.html" class="footer__link" data-i18n="footer_issues">Incidents résolus</a>
+        <a href="https://www.linkedin.com/in/khalil-aliouich-90b53798/" target="_blank" rel="noopener" class="footer__link">LinkedIn</a>
+        <a href="https://github.com/kaliouich" target="_blank" rel="noopener" class="footer__link">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/services.js?v=1"></script>
+</body>
+</html>

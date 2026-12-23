@@ -1,0 +1,149 @@
+/* ============================================================================
+   Page Prestations. Elle reprend les jetons du thème Matrix (body.home) et
+   n'ajoute que ses propres composants, tous limités à body.services.
+   ============================================================================ */
+
+body.services { overflow-x: clip; }
+/* Page à lire : la pluie reste en retrait pour ne pas gêner le texte */
+html[data-theme="matrix"] body.services .matrix-rain { opacity: 0.22; }
+body.services main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+body.services section[id], body.services article[id] { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+
+/* ---- Premier écran : le texte à gauche, le branchement à droite ---- */
+.services .svc-hero {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 5vw, 4rem); align-items: center;
+  padding: calc(var(--nav-h) + clamp(2.5rem, 7vh, 4.5rem)) 0 4rem;
+}
+.services .svc-hero__title {
+  margin: 0 0 1.4rem; color: #d7ffe3;
+  font-family: var(--font-heading); font-weight: 800; line-height: 1.12; letter-spacing: -0.04em;
+  font-size: clamp(2rem, 4vw, 3.1rem); text-wrap: balance;
+}
+.services .svc-hero__lead { margin: 0 0 1.2rem; max-width: 52ch; font-size: 1rem; color: var(--ink); }
+.services .svc-hero__price { margin: 0 0 2rem; font-size: 1rem; color: var(--ink); }
+.services .svc-hero__price strong { color: #f3dca0; white-space: nowrap; }
+.services .svc-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.services .svc-actions .btn { text-decoration: none; }
+
+/* ---- Schéma de branchement ---- */
+.services .plug {
+  margin: 0; padding: 1.25rem; min-width: 0;
+  background: rgba(4, 8, 5, 0.92); border: 1px solid #2f8f52;
+  box-shadow: 0 0 36px rgba(45, 255, 110, 0.1);
+}
+.services .plug__title { margin-bottom: 1rem; font-size: 0.85rem; font-weight: 600; color: var(--ink-faint); }
+.services .plug__flow { list-style: none; margin: 0; padding: 0; }
+.services .plug__node { position: relative; padding: 0.75rem 0.9rem; border: 1px solid #16301f; background: #09130c; }
+.services .plug__node + .plug__node { margin-top: 1.7rem; }
+.services .plug__node + .plug__node::before {
+  /* le câble : des tirets qui descendent d'un bloc au suivant */
+  content: ''; position: absolute; left: 1.6rem; top: -1.7rem; width: 2px; height: 1.7rem;
+  background: repeating-linear-gradient(to bottom, var(--cyan) 0 5px, transparent 5px 10px);
+  background-size: 2px 10px; animation: svc-flow 0.9s linear infinite;
+}
+@keyframes svc-flow { to { background-position: 0 10px; } }
+.services .plug__node strong { display: block; font-size: 0.95rem; color: #d7ffe3; }
+.services .plug__node span, .services .plug__node li { font-size: 0.82rem; line-height: 1.55; color: var(--ink-soft); }
+.services .plug__node ul { list-style: none; margin: 0.4rem 0 0; padding: 0; }
+.services .plug__node li { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 0.5rem; }
+.services .plug__node li b { font-weight: 600; color: var(--cyan); }
+.services .plug__node--agents { border-color: #2f8f52; }
+.services .plug__node--gate { border-color: #E3A21A; }
+.services .plug__node--gate strong { color: #f3dca0; }
+.services .plug__node--out { border-color: var(--cyan); }
+.services .plug__live { margin: 1rem 0 0; font-size: 0.8rem; line-height: 1.55; color: var(--ink-faint); }
+
+/* ---- Sections ---- */
+.services .svc-section { padding: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid #16301f; }
+.services .svc-h2 {
+  margin: 0 0 0.8rem; color: #d7ffe3; text-wrap: balance;
+  font-family: var(--font-heading); font-weight: 800; letter-spacing: -0.04em; line-height: 1.2;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+.services .svc-intro { margin: 0 0 1rem; max-width: 62ch; color: var(--ink-soft); }
+.services .svc-group { margin: 2.6rem 0 0.9rem; font-size: 1.05rem; font-weight: 700; color: var(--cyan); }
+
+/* ---- Une prestation : ce qu'on reçoit à gauche, le prix à droite ---- */
+.services .offer {
+  display: grid; grid-template-columns: minmax(0, 1fr) 15rem;
+  background: rgba(9, 19, 12, 0.95); border: 1px solid #16301f;
+}
+.services .offer + .offer { border-top: 0; }
+.services .offer:target { border: 1px solid var(--cyan); }
+.services .offer__body { padding: 1.5rem; min-width: 0; }
+.services .offer h4 { margin: 0 0 0.5rem; font-size: 1.15rem; font-weight: 700; line-height: 1.35; color: #d7ffe3; }
+.services .offer__promise { margin: 0 0 0.9rem; max-width: 62ch; font-size: 0.92rem; color: var(--ink); }
+.services .offer__list { list-style: none; margin: 0 0 0.9rem; padding: 0; }
+.services .offer__list li { position: relative; padding-left: 1.4rem; font-size: 0.86rem; line-height: 1.7; color: var(--ink-soft); }
+.services .offer__list li::before { content: '+'; position: absolute; left: 0; color: var(--cyan); font-weight: 700; }
+.services .offer__scope { margin: 0; font-size: 0.8rem; color: var(--ink-faint); }
+.services .offer__price {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: 1.5rem; border-left: 1px solid #16301f;
+}
+.services .offer__price span { font-size: 0.8rem; color: var(--ink-faint); }
+.services .offer__price strong { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.25; color: #f3dca0; white-space: nowrap; }
+.services .offer__amount { white-space: nowrap; }
+.services .offer__ask.btn { text-decoration: none; }
+.services .offer__price .btn { margin-top: 1rem; padding: 0.55rem 0.9rem; font-size: 0.82rem; }
+
+.services .svc-note { margin-top: 2rem; padding: 1.25rem 1.5rem; border: 1px solid #E3A21A; background: rgba(4, 8, 5, 0.92); }
+.services .svc-note h3 { margin: 0 0 0.5rem; font-size: 1rem; color: #f3dca0; }
+.services .svc-note p { margin: 0; max-width: 75ch; font-size: 0.88rem; color: var(--ink-soft); }
+
+/* ---- Étapes (une vraie suite, donc numérotée) ---- */
+.services .steps { list-style: none; counter-reset: step; margin: 1.8rem 0 0; padding: 0; max-width: 46rem; }
+.services .steps li { counter-increment: step; position: relative; padding: 0 0 1.6rem 3.6rem; }
+.services .steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; width: 2.2rem; height: 2.2rem;
+  display: grid; place-items: center; font-weight: 800; color: var(--cyan);
+  border: 1px solid #2f8f52; background: #040805;
+}
+.services .steps li:not(:last-child)::after { content: ''; position: absolute; left: 1.1rem; top: 2.2rem; bottom: 0; width: 1px; background: #2f8f52; }
+.services .steps li:last-child { padding-bottom: 0; }
+.services .steps h3 { margin: 0 0 0.25rem; font-size: 1rem; line-height: 2.2rem; color: #d7ffe3; }
+.services .steps p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+
+/* ---- Preuves ---- */
+.services .proof { list-style: none; margin: 1.5rem 0; padding: 0; border-top: 1px solid #16301f; }
+.services .proof li {
+  display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1rem;
+  padding: 0.9rem 0; border-bottom: 1px solid #16301f;
+}
+.services .proof a { font-weight: 700; color: var(--cyan); text-decoration: underline; text-underline-offset: 0.25em; }
+.services .proof span { font-size: 0.9rem; color: var(--ink-soft); }
+.services .svc-honest { margin: 0; max-width: 70ch; font-size: 0.86rem; color: var(--ink-faint); }
+.services .svc-honest a { text-decoration: underline; }
+
+/* ---- Questions ---- */
+.services .faq { margin-top: 1.5rem; max-width: 52rem; }
+.services .faq details { border: 1px solid #16301f; background: rgba(9, 19, 12, 0.95); }
+.services .faq details + details { border-top: 0; }
+.services .faq summary { cursor: pointer; padding: 0.95rem 1.1rem; font-weight: 600; font-size: 0.95rem; color: var(--ink); }
+.services .faq details[open] summary { color: #d7ffe3; }
+.services .faq p { margin: 0; padding: 0 1.1rem 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
+
+/* ---- Contact et pied de page ---- */
+.services .svc-contact .svc-actions { margin-top: 1.5rem; }
+.services .svc-mail { margin: 1rem 0 0; font-size: 0.9rem; color: var(--ink-faint); overflow-wrap: anywhere; user-select: all; }
+
+@media (max-width: 900px) {
+  .services .svc-hero { grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--nav-h) + 2rem); }
+}
+@media (max-width: 700px) {
+  .services .offer { grid-template-columns: minmax(0, 1fr); }
+  .services .offer__price {
+    flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: baseline; column-gap: 0.45rem;
+    border-left: 0; border-top: 1px solid #16301f; padding: 1rem 1.25rem 1.25rem;
+  }
+  .services .offer__price .btn { flex: 1 1 100%; text-align: center; margin-top: 0.8rem; }
+  .services .offer__body { padding: 1.25rem; }
+  .services .proof li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .services .plug__node li { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 0.35rem; }
+  .services .svc-actions .btn { flex: 1 1 100%; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services .plug__node + .plug__node::before { animation: none; }
+}

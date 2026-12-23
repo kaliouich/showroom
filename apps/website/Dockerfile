@@ -27,6 +27,7 @@ COPY server.js .
 COPY index.html ./public/
 COPY issues.html ./public/
 COPY about.html ./public/
+COPY services.html ./public/
 COPY css/ ./public/css/
 COPY js/ ./public/js/
 # assets/ n'est pas copie : c'est un repertoire vide, jamais suivi par git
